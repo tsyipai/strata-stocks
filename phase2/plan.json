@@ -1,0 +1,2024 @@
+{
+  "aspirations": {
+    "cagr": 0.18,
+    "drawdown": -0.25,
+    "sharpe": 1,
+    "winRate": 0.65
+  },
+  "baseline": {
+    "code": "b5eceacaa6690608dc665763741c2bdb3f5d173b04e0a901e228d8dc51b9307d",
+    "dataset": "5614b7497b3eee423bca433787feda0ee961f1b56fae895816195fee550a301c",
+    "seal": "492028de37c7ed401199e13256672f23d140ee06853f924d8087b864e4c71564"
+  },
+  "bps": [
+    10,
+    50,
+    0
+  ],
+  "capital": 10000,
+  "ceiling": 20,
+  "controls": {
+    "annual": {
+      "exit": "none",
+      "freq": 1,
+      "limit": 2,
+      "method": "rotate",
+      "regime": "none",
+      "signal": "momentum",
+      "size": 12,
+      "weight": "equal"
+    },
+    "growth": {
+      "exit": "none",
+      "freq": 1,
+      "limit": 2,
+      "method": "rotate",
+      "regime": "none",
+      "signal": "growth",
+      "size": 12,
+      "weight": "equal"
+    },
+    "lowvol": {
+      "exit": "none",
+      "freq": 1,
+      "limit": 2,
+      "method": "rotate",
+      "regime": "none",
+      "signal": "quiet",
+      "size": 12,
+      "weight": "equal"
+    },
+    "mix": {
+      "exit": "none",
+      "freq": 4,
+      "limit": 2,
+      "method": "rotate",
+      "regime": "none",
+      "signal": "growth_mom",
+      "size": 12,
+      "weight": "equal"
+    },
+    "month_growth_hold": {
+      "exit": "none",
+      "freq": 12,
+      "limit": 2,
+      "method": "hold",
+      "regime": "none",
+      "signal": "growth",
+      "size": 12,
+      "weight": "equal"
+    },
+    "monthly": {
+      "exit": "none",
+      "freq": 12,
+      "limit": 2,
+      "method": "rotate",
+      "regime": "none",
+      "signal": "momentum",
+      "size": 12,
+      "weight": "equal"
+    },
+    "monthly_growth": {
+      "exit": "none",
+      "freq": 12,
+      "limit": 2,
+      "method": "rotate",
+      "regime": "none",
+      "signal": "growth",
+      "size": 12,
+      "weight": "equal"
+    },
+    "quality": {
+      "exit": "none",
+      "freq": 1,
+      "limit": 2,
+      "method": "rotate",
+      "regime": "none",
+      "signal": "quality",
+      "size": 12,
+      "weight": "equal"
+    },
+    "quarter_growth": {
+      "exit": "none",
+      "freq": 4,
+      "limit": 2,
+      "method": "rotate",
+      "regime": "none",
+      "signal": "growth",
+      "size": 12,
+      "weight": "equal"
+    },
+    "quarter_quality": {
+      "exit": "none",
+      "freq": 4,
+      "limit": 2,
+      "method": "rotate",
+      "regime": "none",
+      "signal": "quality",
+      "size": 12,
+      "weight": "equal"
+    },
+    "quarterly": {
+      "exit": "none",
+      "freq": 4,
+      "limit": 2,
+      "method": "rotate",
+      "regime": "none",
+      "signal": "momentum",
+      "size": 12,
+      "weight": "equal"
+    },
+    "reset": {
+      "exit": "none",
+      "freq": 12,
+      "limit": 2,
+      "method": "hold",
+      "regime": "none",
+      "signal": "momentum",
+      "size": 12,
+      "weight": "equal"
+    },
+    "semiannual": {
+      "exit": "none",
+      "freq": 2,
+      "limit": 2,
+      "method": "rotate",
+      "regime": "none",
+      "signal": "momentum",
+      "size": 12,
+      "weight": "equal"
+    },
+    "value": {
+      "exit": "none",
+      "freq": 1,
+      "limit": 2,
+      "method": "rotate",
+      "regime": "none",
+      "signal": "value",
+      "size": 12,
+      "weight": "equal"
+    },
+    "value_mom": {
+      "exit": "none",
+      "freq": 4,
+      "limit": 2,
+      "method": "rotate",
+      "regime": "none",
+      "signal": "value_mom",
+      "size": 12,
+      "weight": "equal"
+    }
+  },
+  "execution": "next closing auction",
+  "name": "Strata Phase 2",
+  "orderHashes": {
+    "1": "9dbb02bc7edfe461c294f7facb07a20bda77a6ac45f45e822e5aa5a0953746c8",
+    "10": "52c2e779d5bacb9cde4b0fb144367ac5f1b93ff9415406a690c8095cb011f472",
+    "100": "5d004e61834b730f5e113632b846dbc2cdb34abf575883d9d0dd5c3249aee9bd",
+    "11": "dd7396d2073c5e41a08ada5fd71418a2eb9fdb7672af85ba342a51ff6a55c0c0",
+    "12": "5b9f4620e758bc82571843710794787ce30d2fef41b6c118d18d634d93ce7a5e",
+    "13": "218f60c6052f3381e694a11521f6bf4709da51a2a966c9da4961f04797177190",
+    "14": "d95c8b98d993734137d19cf6c378992fd103e7df44b2b259ba01bc6043802b63",
+    "15": "9ee20ce5a1a2d81142e75d82c8994d6d563a8c2219e660c2b0a5922de7ec7ac4",
+    "16": "c313a87d6022229cc00289ed50aea4a83cc660817d3cced82080ba6e9163bfd2",
+    "17": "b8781dd1167671ce5364f03e22277b4c14e7a356796c53e33546e32b05862d0d",
+    "18": "3f1d6dff272cff1b363248ec7f05dd69111a707b2bcf13821d7ac380f54e05ee",
+    "19": "f72d1064d5063161436ea2b7f68598485bedebae55df49e1107c4fa71dd04f6e",
+    "2": "3cfddddf1d49265b83b55e4b578b778e580cda495d54167a3b719be8054b4cdf",
+    "20": "592ba6befd7bae37c30a9bdcb3e8e4ed0deaff2095d57caf82ccb873b62af07f",
+    "21": "50469174cc46b8c39cc7d8f157fb9526485ee53b2066c44641fe146b7f77b0d4",
+    "22": "45fab757e5571c7a3732a29bc770233adc0af06d7356d4f91e177752a3a82ff8",
+    "23": "04ca92d01a0e50922747ea97e77300e84a7ce5e02690b23dbfb3c983f4035633",
+    "24": "6f5b8f2a5018c845f4330a57a991a115d168d83e0385a4549aca96ef03d32615",
+    "25": "ff65395619df197a54d047817a6f94e545529f530f0f68286ee65d0d1e83ff10",
+    "26": "dd68985a098fae660e3e660ee0eac5d49fe6149aed28eba1e1a2be9b167ee82d",
+    "27": "d753be8feb14b5302cd4c0cd90961e878bf4f12b1a8a4be963522f8c36712544",
+    "28": "1ed51687480bd8d400a221b3a661c9e8274f8671d9a441c5951973ae1abeffe7",
+    "29": "06ed13dcca7bf068108b6afa0abed7f2a45257ab0c21f1e5bbb4393b72be69fd",
+    "3": "a4d07e16bb98984ff07cf5d12244c006d2f62a12b195c144e9eeb4028dff8dc1",
+    "30": "7de351542e7f5197c1ac31c15f4d399d168fb8ab50bbbac2907ce0446cbe351e",
+    "31": "aa74f74570534eddc028194486933e477c3d5b298abdaf1e91501c89c0c6ab99",
+    "32": "24f62d4b06bf11d50a8a205b5a5cc59ebe671434746ea83517656b4a39d1c1f2",
+    "33": "9a2de7a8254ce8620297d7996e6ae43a6c8a3c270cefc08970c8646651c27263",
+    "34": "7bd355a2ed69b2f5fa43f13acbbe3a277e39bbdf595f208f127680fca1f61fa8",
+    "35": "0558a6b8a3dbc4c6e4957c070d4fe8d77d77dae7fc4a6fab4857da67cac2c743",
+    "36": "783d08706c4f4982eabcca5d2fd7ce7b19890c3fce48a3b54ffa0af40f1a1100",
+    "37": "5b4559623986a51becfec8f952880d7d15aaedfe1fcf8f0273f115157c5d0680",
+    "38": "fd7c4c4b58aa6b4255f8ffb6181ddd49a16ff4e37946b55d446fb72915cce33c",
+    "39": "192817722a2846034bb4520cfbf420a6b1553e063b681d48960627a758666b76",
+    "4": "98c651c2615a86af0d46c882f4d7125857ecffdc4d6b75f06608bc1a7b198ccd",
+    "40": "5dc0ca2aae6d3a0bafa9e80f4b1383298b13d3399c7715bf4ff3004a658175fb",
+    "41": "f4ef51e77f0d9dbb693b2b8b8607181cad083d62467d42ef4656c3c230c0e6bc",
+    "42": "cedd02f978fa6c324d1be4e9a12dd4cc55226293ed96efb9eca352c895c40fb2",
+    "43": "d02578c104e31a7a47ad32e2e27bf509ff701cce0ca48bddd0be3a8d69b65b88",
+    "44": "b76663cab606b77a71311c3c38e99cda2c02a0ea107abb9c5938098f84cc44ec",
+    "45": "a0911110e0bd1e5a7c5896e3726d60217b633905951531e2f82febd9cfb7ea26",
+    "46": "8cb7bcd958af8ccce53e9f55a7e9009d49e11d52e88655f484737923fd64c1e4",
+    "47": "450edb19f37157f3150f1872bcf518bf7035c1b0b8c6b7aa28849cd9737ac2c0",
+    "48": "ffeb9710bd197dd029356a627b1d0b38666a6488f1cd7678856cd812754311c6",
+    "49": "b90a0f33647b1bb27ac40f6f532dc6303355ca316ad9e40c439c45d4d43882d5",
+    "5": "0b852507809ed510bc1564992a5f7cc5327dc1d88fc4316417b3377ad75025f2",
+    "50": "18789125b380b1b1f72e910edbf4c038710ae33352b57b8471dba5841e7b67f8",
+    "51": "f8a4b87f5d2459f172746c3a63dee34b68086b7da222335b913fa1bb450563ee",
+    "52": "6e2417daef112fc7afdff17399d782e47e9ee474932d78dc6b1a9e3ff0a2f90b",
+    "53": "911dacb786dcd8b92c42f49189c82e39ea0ff17a114be1aa56578ef0bcdb553f",
+    "54": "c4951f8b77b17746940358968d998c3cf722cedfc3231a32a174191f104a0196",
+    "55": "45d438d4e749d7380ef0f36704e6b31c9a31bf64462bae5db66309cbf4cbefa2",
+    "56": "a2d7cbde86967087acfd9da7a51447db3f53bb1256f5462ac4e0c92b50870933",
+    "57": "71b04edbebf39eda7c804ae846a7cc9f5eac27a78143ff482ad032b97a7c36aa",
+    "58": "2bf2e75476c58c82f31b7d9774740cd20dd64451dc35abb770f6e206e7171440",
+    "59": "a3a71bcf59ed5478751d7484d3eeefbe62377948cf072acf742837c274951f96",
+    "6": "0f2145dceed51e4ab1170df65fa748bb7d7b189cac858f74afd5b5a9343fc0a4",
+    "60": "e814e237f810bf8450fd452190a6e4a08238c3401d0b1d183bbe56033e8bc344",
+    "61": "6fc757ece4a5ca5308154508351efc3bf6f9e4d3a1d6599e8078fa11f9570c4a",
+    "62": "222af660e28bab8616ef8571b734693ee9f29158c242f49d94bf306975e12103",
+    "63": "617e0bd674a6ff8ab73c380e1de676bcb2478153cdeb1859a609e7c8da767a91",
+    "64": "58822838a941ff0a717ee1256c66a34ae43057911902b393af4afa7c724de5f2",
+    "65": "f80dee25eaac1bf56cfb4705a2a6580f57ad48f5c10b95e9af2fc5ec0a19ac2a",
+    "66": "936f3ecd66477ea014797fc731a9d49d7e2c83e324bd927ad5fbe9a049374f88",
+    "67": "f022cf7230165bdf06927aa6fc455e941dedcbe084cb1675000ed543a30c3c75",
+    "68": "4f79c0263d7858b8f50f6225c2d03de40744f13995889f59711dc26fa4380d03",
+    "69": "04a88425a34eb681e41cebabaa8df5836098d8a338ce74014906d752a8a39097",
+    "7": "770df93fc1e2a7e8322d398f92bc30c8755ef76cd27af82b6f28224767acc410",
+    "70": "d565b93798cd2ac3b8b17012f841b2e4142967ced71b5f2b670f9eaf5e25116b",
+    "71": "f22e5fdfeb1607ae324a7d6d9765b4a3c70b3a9a64f22572ed45937a4f9101d3",
+    "72": "6119677524e19d4a558deecfae8d5c625c8203a2a76aaf692ee4d73e6ae9f576",
+    "73": "90818c9b9d87e1a057361dee0f5a757e58a13520edcd1c3d99a231cc2c4ff0dd",
+    "74": "8ea7f4ad20cb8a3bbb27f1b4294d331ee15dad42c4b0544641e05983966d9bac",
+    "75": "b38415aa6a2621d7cdc6f2a1256e52c16fb8d98aaff82c74df076dc17bd91c18",
+    "76": "f8d19079752805c2f6da83ceef461344d4a101c377541177b82b37b70f829278",
+    "77": "bd75719f642599b211db6b81879427c905d36fb54054a0a4e692458cca3ce5b8",
+    "78": "a60e97de5b94da026dc019756a849377ea769df30c090e8c114dc7d0a8e3faae",
+    "79": "0598d348c4f3dde5a47b51f244147791f6826d0d79fed3b5e3eca97625f2dd3b",
+    "8": "16c4968373ee3c7283bac642632694e8928937ffad3300f25c28f64377d52e30",
+    "80": "e782a2a8e223699ed822bf22a1489d7ce03206cb5601431ad73e2ba251fe2e56",
+    "81": "cb8c8ee4910f2e4057afe59e0a6d951892fa730bce54eb8cfaa9302b64b066d3",
+    "82": "766ea83f2a4c8faf6e4b6a0b74a90e3c5f6251d4474e4246c4a6535e467ec888",
+    "83": "6c6fdac224a1a9b0f26d1d20f571a893a95c38c940fa38f3b8d2d1c2cd69261e",
+    "84": "3ae1f50ba458b8f249db37eb6f0adc0f59ca7345fbb1815503b59490951ebf4f",
+    "85": "43996ec0833ea86ceca8bbbbe8a837e9b363de135b315fd595ddc17f569c9e30",
+    "86": "ac511d8e077a915be339a417cd58a9db840d72ef46a2f4b74c03ddb537cb00de",
+    "87": "3ae378447e3562cbe4d4fbb6bc5fff84d01fdf01727de39374ff3e2b892ec7c5",
+    "88": "8d187557102a15743707223487060f3b6deeb0378293c5e0b1941f8c06faf7ee",
+    "89": "0129a30b7989c636c995755d09b83a5fdef3df3322188cd6fac124b487de2d41",
+    "9": "2d5c950ca12a751eb9e68d4368af321fe1f036ddfaefe3318b76f1d3b8ec5fcc",
+    "90": "d30a51bd06b01201752e2b0057b5a0516fd3e96375cadaee5ed28058350a5469",
+    "91": "4011d9a71d3bf6cfd2a3deb1dc37955c80b4bc71eee7fe6bb65b10039a865376",
+    "92": "9b51fac051978d80eed0200888d0b7959a750923f4e210600b139247a3c843cf",
+    "93": "f682e8ed9712217e1096a18cad2dd6728457d7b25826098a09329c3fb9b84455",
+    "94": "22a0222b7d13b8dc9caae94980e8cb78ccb3785a1ad7b84df1d5ceb26725854c",
+    "95": "dafebaee412fa28145210106fbe34edeae97bbf81c1acbac8051672aa59894a1",
+    "96": "bd248921adf06db71d65435776dd52c917c7626077fedd2828129d091f5e906c",
+    "97": "efb4982290c44f94f8dfc5313f4e3199dd635c2a9ded0d8c80d56e72830fa46d",
+    "98": "69e9e314205a0cab53ab3a01522647afe381cd0174f3c83764dd414db50c60cb",
+    "99": "4f136d98981bfe39083da9b5dfd1089296af6d7bee5bdf14cac07207c4f69ef1",
+    "annual": "72b7e50bd731565cd97acd130be9caf80a11a41144dc7af7e17b5e01cb33478f",
+    "growth": "930a6e9e26dbafc4ab0714101cc91f9d0fb30e6cbd1844b8171326a8543ff377",
+    "lowvol": "2fbb558dba8fe1b403ab5e230001054e5b5a63ff827ff4c2ce42e6fa004614e7",
+    "mix": "94c816536fb0a43221b0216451af425f56e1e053de886e011f1e58c1ba668e51",
+    "month_growth_hold": "5042d8b88cd84d7368e409a1ec76983b26ee11c1472d43b6348f04003267ca2b",
+    "monthly": "714a229c6bcd7ee29bf58fc4048da8c9f2c0cc17f984b0309b6f38dd9156fe9b",
+    "monthly_growth": "998afbcd8743e5a5aeb717ebbee398ccf05ebfc5a15a994db040e92eb0c57fff",
+    "quality": "d333de90a8f1532bbec7f912eae31b3a75bab2d398201cc9e8c54512a640980c",
+    "quarter_growth": "797bd7d84d5990cbe8da931264f3972c7c539055e1f6051971dab17a5895bba1",
+    "quarter_quality": "0a41d45594d521331450c35fcb8625d2b3b94121b27ab6d7dc0d6b0a3262b65c",
+    "quarterly": "81bac50f58abab1d11eed34464fece3f93e0912652ff5b64e7390ae59a65d961",
+    "reset": "617ca25380439efdbdbb6af5435e55803054d259d59527a335460c84884ef43c",
+    "semiannual": "4ad34a2a18709c2082151920ccd6fe088903f6ca6776b98ece58d4ec77e52890",
+    "value": "b2f9fe5f3331c50bba3f2febce5e2737ec893377120fb8d08cbc0d78971eea2d",
+    "value_mom": "f4e1d2f5145178af41c979c920e068590c6fd012b1cdc5157855c21cc2952559"
+  },
+  "review": "Every 10 completed, unique accounts. Never replace a trial on performance.",
+  "sessions": [
+    "2010-12-31",
+    "2025-12-31"
+  ],
+  "sources": {
+    "../evidence/repairs.py": "ad409a223186d0c89095f19d7c349d1c62402f40d5c0fb1b60f9b71570adab25",
+    "../frequency/market.py": "96389dc96dfd373ee330d99286970d4b9c5d32efce97187387976aa6df8d5b0a",
+    "../frequency/protocol.json": "e2175c3dabdbe2693754337c2216a446e64077c14e783ea685c92f1d736967f2",
+    "../lab/data/price_edits.parquet": "b0732c578f64d6e816d810958488878292c97ddbeda0c623c85eb265a9cf531c",
+    "../lab/data/quotes.parquet": "68747d29398d353ddcd42d56d3d2b6f51fc080cf90139654c7149ebdfa7ff4c9",
+    "../lab/identity.py": "d776d33126242ad212cc1f835bc24c47ac29b7aa921ed7d1178747ef2f118c73",
+    "../lab/price_review.py": "6ea87774097dc9d34437b9eff099bf8013b653e50c28645bf6312bdfb36b14b6",
+    "../lab/target_data.py": "3add04ceb083b11f01830783fedbec951c0876a8e9fd95be6815aa74e1ed7507",
+    "../study/references.csv": "770be85233dcc7f75cbfc77743d57d54f4f714a52b680f9bd043d9c23edaaf1f",
+    "accounts.py": "6b96d52c5b3418e878bf25df2ee7729859b1a60820a6913c3d8d75411f18c502",
+    "engine.py": "a22ad9c4c1c39a116dd13446f4e3081595d6c9e4d260dcd6d6c14c7df2405d64",
+    "inputs.parquet": "cfa615034c152e5fd63f50aeea869d17ff4aa9a0d21e7d461228fe77692695ba",
+    "inputs.py": "2dec674e1038275e3ec0dcb2dca90b09567b7ae17830f20db8e31f7a3bdd2868",
+    "ml.py": "85752d0d362cc2a3272d61906ccfbe79737abd4f64349bfb0928a679c82b81ab",
+    "models/manifest.json": "df0b2c7b956c33d9a17f43697cf5a0f50db09774bd4dac37ddb2cd80aa1bef57",
+    "models/scores.parquet": "91562e4418fb49b32990916c829019e2cd13ebbe2b9a9dd7161a276d9ea2fedb",
+    "plan.py": "e0d8c0976dd25abd31bbad74beba663a324d8f2dbe373cea24f4408b1c9b5bb2",
+    "quality/daily.csv": "0159518305ee0e5495a3a1d94beae88423ea8483c7eadcf6e3e4bf285f3f8079",
+    "quality/overlay.py": "883a8dee2859c773948940c31d781ed6204c03902c036b1d9008e049d70d8b93",
+    "random/manifest.json": "9de2da24198853a3b5bb28fb0882c54a8c48488de5cff05021e0857f620feb07",
+    "randoms.py": "0a235fbefd28bba12ef97f7dce698cec2dc048becd6ae29873c8c278b680093d",
+    "run.py": "7094b604b13c17f3db387ce3c6210c603393f8fcfb89618f87242934452c900f"
+  },
+  "stress": "total loss on unresolved marks at 10 bps",
+  "test": "One-sided annual paired sign flips against SPY and named control. Holm per family of 100.",
+  "trials": [
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "A 15% loss from the opening fill may signal a failed investment.",
+      "id": 1,
+      "spec": {
+        "exit": "basis",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Entry loss"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "A 15% retreat from the best monthly signal since entry could limit reversals.",
+      "id": 2,
+      "spec": {
+        "exit": "trail",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Trailing stop"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "Allow two months of volatility, floored at 8%, before exiting on a retreat.",
+      "id": 3,
+      "spec": {
+        "exit": "atr",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Volatility stop"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "After gaining 25%, exit a 10% retreat from the observed high.",
+      "id": 4,
+      "spec": {
+        "exit": "profit",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Protect a gain"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "Realizing gains after a 50% advance tests whether momentum overshoots.",
+      "id": 5,
+      "spec": {
+        "exit": "harvest",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Take profit"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "An irreversible break below the 200-day average could avoid repeated whipsaws.",
+      "id": 6,
+      "spec": {
+        "exit": "ma",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Break of trend"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "A 50-day average below the 200-day average may indicate a persistent decline.",
+      "id": 7,
+      "spec": {
+        "exit": "cross",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Moving average cross"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "A three-month shortfall of ten points versus SPY could identify weakening leaders.",
+      "id": 8,
+      "spec": {
+        "exit": "lag",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Quarterly lag"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "A one-month shortfall of eight points against the historical group may signal issuer risk.",
+      "id": 9,
+      "spec": {
+        "exit": "sector",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Industry lag"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "Exit when skip-month momentum falls below the universe median.",
+      "id": 10,
+      "spec": {
+        "exit": "rank",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Rank decay"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "Exit when one-month volatility exceeds twice the last six months of volatility.",
+      "id": 11,
+      "spec": {
+        "exit": "shock",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Volatility shock"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "After three months, sell if the return since the original fill is negative.",
+      "id": 12,
+      "spec": {
+        "exit": "failed",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Time stop"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "Sell when the most recently reported quarterly revenue declined year over year.",
+      "id": 13,
+      "spec": {
+        "exit": "sales",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Sales contraction"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "Sell when reported quarterly earnings growth turns negative.",
+      "id": 14,
+      "spec": {
+        "exit": "earn",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Earnings contraction"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "Simultaneous negative sales and earnings acceleration may signal fading demand.",
+      "id": 15,
+      "spec": {
+        "exit": "decel",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Joint slowdown"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "High leverage combined with weak profitability may magnify downside.",
+      "id": 16,
+      "spec": {
+        "exit": "leverage",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Fragile balance sheet"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "Exit negative trailing operating cash flow relative to assets.",
+      "id": 17,
+      "spec": {
+        "exit": "cash",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Cash conversion"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "A bottom-quintile earnings yield and weak quarterly price action may warn of repricing.",
+      "id": 18,
+      "spec": {
+        "exit": "expensive",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Expensive and fading"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "Use bottom-decile archived monthly tone only with a negative monthly return.",
+      "id": 19,
+      "spec": {
+        "exit": "tone",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Negative news with losses"
+    },
+    {
+      "control": "reset",
+      "group": "Selling",
+      "hypothesis": "Wait for two of a trend break, relative lag and contracting sales before selling.",
+      "id": 20,
+      "spec": {
+        "exit": "vote",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Two warning signals"
+    },
+    {
+      "control": "quarterly",
+      "group": "Buying",
+      "hypothesis": "Near-high stocks may break through investor anchoring.",
+      "id": 21,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "high",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Near the annual high"
+    },
+    {
+      "control": "quarterly",
+      "group": "Buying",
+      "hypothesis": "A one-month dip may offer cheaper entry to established leaders.",
+      "id": 22,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "dip",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Buy a pullback"
+    },
+    {
+      "control": "quarterly",
+      "group": "Buying",
+      "hypothesis": "Month-long losers relative to peers may reverse temporary price pressure.",
+      "id": 23,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "revert",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Industry reversal"
+    },
+    {
+      "control": "quarterly",
+      "group": "Buying",
+      "hypothesis": "A fresh quarter of gains may be more informative than skip-month momentum.",
+      "id": 24,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "strength",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Recent strength"
+    },
+    {
+      "control": "quarter_quality",
+      "group": "Buying",
+      "hypothesis": "Operating margins and leverage may separate durable profits from fragile ROA.",
+      "id": 25,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "quality_mix",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Profitability and debt"
+    },
+    {
+      "control": "quarter_growth",
+      "group": "Buying",
+      "hypothesis": "Combine sales, earnings yield and profitability to avoid overpaying for growth.",
+      "id": 26,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "garp",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Growth at a reasonable price"
+    },
+    {
+      "control": "quarter_quality",
+      "group": "Buying",
+      "hypothesis": "High earnings yield plus ROA may avoid value traps.",
+      "id": 27,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "magic",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Value and profitability"
+    },
+    {
+      "control": "quarter_quality",
+      "group": "Buying",
+      "hypothesis": "High cash flow yield plus low accruals may select more reliable earners.",
+      "id": 28,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "cashflow",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Cash-backed value"
+    },
+    {
+      "control": "quarter_growth",
+      "group": "Buying",
+      "hypothesis": "Acceleration of sales and earnings may strengthen the earnings growth signal.",
+      "id": 29,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "accelerate",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Faster earnings"
+    },
+    {
+      "control": "quarterly",
+      "group": "Buying",
+      "hypothesis": "Strong sales and earnings near new highs may reinforce momentum.",
+      "id": 30,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "leaders",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Fundamental leaders"
+    },
+    {
+      "control": "quarter_growth",
+      "group": "Buying",
+      "hypothesis": "Require strength relative to industry alongside sales growth.",
+      "id": 31,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "confirmed",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Growth confirmed by peers"
+    },
+    {
+      "control": "quarter_quality",
+      "group": "Buying",
+      "hypothesis": "Prefer profitable businesses coming off a weak month.",
+      "id": 32,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "qualitydip",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Discounted quality"
+    },
+    {
+      "control": "quarterly",
+      "group": "Buying",
+      "hypothesis": "Reward positive days and shallow drawdowns alongside momentum.",
+      "id": 33,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "steady",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Orderly advances"
+    },
+    {
+      "control": "quarterly",
+      "group": "Buying",
+      "hypothesis": "Archived news tone may help distinguish price jumps supported by coverage.",
+      "id": 34,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "news",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Tone and momentum"
+    },
+    {
+      "control": "quarter_growth",
+      "group": "Buying",
+      "hypothesis": "Recent earnings growth accompanied by positive price action may persist.",
+      "id": 35,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "drift",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Recent filing drift"
+    },
+    {
+      "control": "reset",
+      "group": "Machine learning",
+      "hypothesis": "Sell momentum holdings in the bottom 40% by this forecast each month.",
+      "id": 36,
+      "spec": {
+        "exit": "ml01",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Avoid a 1m loss"
+    },
+    {
+      "control": "reset",
+      "group": "Machine learning",
+      "hypothesis": "Sell momentum holdings in the bottom 40% by this forecast each month.",
+      "id": 37,
+      "spec": {
+        "exit": "ml02",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Avoid lagging SPY by more than 5pp over 3m"
+    },
+    {
+      "control": "reset",
+      "group": "Machine learning",
+      "hypothesis": "Sell momentum holdings in the bottom 40% by this forecast each month.",
+      "id": 38,
+      "spec": {
+        "exit": "ml03",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "3m excess return"
+    },
+    {
+      "control": "reset",
+      "group": "Machine learning",
+      "hypothesis": "Sell momentum holdings in the bottom 40% by this forecast each month.",
+      "id": 39,
+      "spec": {
+        "exit": "ml04",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Avoid the worst 6m return quintile"
+    },
+    {
+      "control": "reset",
+      "group": "Machine learning",
+      "hypothesis": "Sell momentum holdings in the bottom 40% by this forecast each month.",
+      "id": 40,
+      "spec": {
+        "exit": "ml05",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Avoid a 3m loss exceeding 10%"
+    },
+    {
+      "control": "quarterly",
+      "group": "Machine learning",
+      "hypothesis": "Rank quarterly purchases by this forecast within the annual budget.",
+      "id": 41,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "ml06",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "1m return percentile"
+    },
+    {
+      "control": "quarterly",
+      "group": "Machine learning",
+      "hypothesis": "Rank quarterly purchases by this forecast within the annual budget.",
+      "id": 42,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "ml07",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Top quintile of 3m return"
+    },
+    {
+      "control": "quarterly",
+      "group": "Machine learning",
+      "hypothesis": "Rank quarterly purchases by this forecast within the annual budget.",
+      "id": 43,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "ml08",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "6m excess return"
+    },
+    {
+      "control": "quarterly",
+      "group": "Machine learning",
+      "hypothesis": "Rank quarterly purchases by this forecast within the annual budget.",
+      "id": 44,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "ml09",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "12m return percentile"
+    },
+    {
+      "control": "quarterly",
+      "group": "Machine learning",
+      "hypothesis": "Rank quarterly purchases by this forecast within the annual budget.",
+      "id": 45,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "ml10",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "80th percentile of 3m return"
+    },
+    {
+      "control": "month_growth_hold",
+      "group": "Machine learning",
+      "hypothesis": "Cut growth holdings in the bottom 30% by this downside forecast.",
+      "id": 46,
+      "spec": {
+        "exit": "ml11",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "growth",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "10th percentile of 1m return"
+    },
+    {
+      "control": "month_growth_hold",
+      "group": "Machine learning",
+      "hypothesis": "Cut growth holdings in the bottom 30% by this downside forecast.",
+      "id": 47,
+      "spec": {
+        "exit": "ml12",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "growth",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Avoid a 6m loss exceeding 15%"
+    },
+    {
+      "control": "month_growth_hold",
+      "group": "Machine learning",
+      "hypothesis": "Cut growth holdings in the bottom 30% by this downside forecast.",
+      "id": 48,
+      "spec": {
+        "exit": "ml13",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "growth",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Negative portion of 3m return"
+    },
+    {
+      "control": "month_growth_hold",
+      "group": "Machine learning",
+      "hypothesis": "Cut growth holdings in the bottom 30% by this downside forecast.",
+      "id": 49,
+      "spec": {
+        "exit": "ml14",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "growth",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Negative squared 6m shortfall versus SPY"
+    },
+    {
+      "control": "month_growth_hold",
+      "group": "Machine learning",
+      "hypothesis": "Cut growth holdings in the bottom 30% by this downside forecast.",
+      "id": 50,
+      "spec": {
+        "exit": "ml15",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "growth",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "20th percentile of 6m return"
+    },
+    {
+      "control": "reset",
+      "group": "Machine learning",
+      "hypothesis": "After 1 month(s), retain only above-median continuation forecasts at each review.",
+      "id": 51,
+      "spec": {
+        "exit": "ml16",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "3m excess exceeds 1m"
+    },
+    {
+      "control": "reset",
+      "group": "Machine learning",
+      "hypothesis": "After 3 month(s), retain only above-median continuation forecasts at each review.",
+      "id": 52,
+      "spec": {
+        "exit": "ml17",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "6m excess exceeds 3m"
+    },
+    {
+      "control": "reset",
+      "group": "Machine learning",
+      "hypothesis": "After 6 month(s), retain only above-median continuation forecasts at each review.",
+      "id": 53,
+      "spec": {
+        "exit": "ml18",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "12m excess less 6m excess"
+    },
+    {
+      "control": "reset",
+      "group": "Machine learning",
+      "hypothesis": "After 1 month(s), retain only above-median continuation forecasts at each review.",
+      "id": 54,
+      "spec": {
+        "exit": "ml19",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Mean 1m, 3m and 6m excess"
+    },
+    {
+      "control": "reset",
+      "group": "Machine learning",
+      "hypothesis": "After 3 month(s), retain only above-median continuation forecasts at each review.",
+      "id": 55,
+      "spec": {
+        "exit": "ml20",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Best of 6m or 12m excess exceeds best of 1m or 3m"
+    },
+    {
+      "control": "annual",
+      "group": "Construction",
+      "hypothesis": "Change concentration to test the tradeoff between dispersion and signal dilution.",
+      "id": 56,
+      "spec": {
+        "exit": "none",
+        "freq": 1,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 8,
+        "weight": "equal"
+      },
+      "title": "8 holdings"
+    },
+    {
+      "control": "annual",
+      "group": "Construction",
+      "hypothesis": "Change concentration to test the tradeoff between dispersion and signal dilution.",
+      "id": 57,
+      "spec": {
+        "exit": "none",
+        "freq": 1,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 16,
+        "weight": "equal"
+      },
+      "title": "16 holdings"
+    },
+    {
+      "control": "annual",
+      "group": "Construction",
+      "hypothesis": "Change concentration to test the tradeoff between dispersion and signal dilution.",
+      "id": 58,
+      "spec": {
+        "exit": "none",
+        "freq": 1,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 20,
+        "weight": "equal"
+      },
+      "title": "20 holdings"
+    },
+    {
+      "control": "annual",
+      "group": "Construction",
+      "hypothesis": "A strict one-per-industry rule may avoid clustered drawdowns.",
+      "id": 59,
+      "spec": {
+        "exit": "none",
+        "freq": 1,
+        "limit": 1,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 10,
+        "weight": "equal"
+      },
+      "title": "One per industry"
+    },
+    {
+      "control": "annual",
+      "group": "Construction",
+      "hypothesis": "Give less weight to volatile names using six months of returns.",
+      "id": 60,
+      "spec": {
+        "exit": "none",
+        "freq": 1,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "vol"
+      },
+      "title": "Inverse risk"
+    },
+    {
+      "control": "annual",
+      "group": "Construction",
+      "hypothesis": "Weight by inverse historical downside deviation to preserve upside.",
+      "id": 61,
+      "spec": {
+        "exit": "none",
+        "freq": 1,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "down"
+      },
+      "title": "Downside scaling"
+    },
+    {
+      "control": "annual",
+      "group": "Construction",
+      "hypothesis": "Reduce exposure to high absolute betas to limit common shocks.",
+      "id": 62,
+      "spec": {
+        "exit": "none",
+        "freq": 1,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "beta"
+      },
+      "title": "Market sensitivity"
+    },
+    {
+      "control": "annual",
+      "group": "Construction",
+      "hypothesis": "Tilt linearly toward leaders within the selected names.",
+      "id": 63,
+      "spec": {
+        "exit": "none",
+        "freq": 1,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "conviction"
+      },
+      "title": "Rank conviction"
+    },
+    {
+      "control": "annual",
+      "group": "Construction",
+      "hypothesis": "Spread capital equally across represented industries before splitting across names.",
+      "id": 64,
+      "spec": {
+        "exit": "none",
+        "freq": 1,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "industry"
+      },
+      "title": "Equal industries"
+    },
+    {
+      "control": "annual",
+      "group": "Construction",
+      "hypothesis": "Profitable momentum stocks may merit a larger allocation.",
+      "id": 65,
+      "spec": {
+        "exit": "none",
+        "freq": 1,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "profit"
+      },
+      "title": "Profitability tilt"
+    },
+    {
+      "control": "annual",
+      "group": "Construction",
+      "hypothesis": "Tilt weights toward the cheapest price to book proxies.",
+      "id": 66,
+      "spec": {
+        "exit": "none",
+        "freq": 1,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "value"
+      },
+      "title": "Value tilt"
+    },
+    {
+      "control": "annual",
+      "group": "Construction",
+      "hypothesis": "Give more capital to smaller historical drawdowns.",
+      "id": 67,
+      "spec": {
+        "exit": "none",
+        "freq": 1,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "consistency"
+      },
+      "title": "Smoothness tilt"
+    },
+    {
+      "control": "annual",
+      "group": "Construction",
+      "hypothesis": "Increase allocations to stronger cash returns on assets.",
+      "id": 68,
+      "spec": {
+        "exit": "none",
+        "freq": 1,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "cashflow"
+      },
+      "title": "Cash generation"
+    },
+    {
+      "control": "annual",
+      "group": "Construction",
+      "hypothesis": "Scale cash up if typical historical stock volatility exceeds 30%.",
+      "id": 69,
+      "spec": {
+        "exit": "none",
+        "freq": 1,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "risk"
+      },
+      "title": "Risk budget"
+    },
+    {
+      "control": "annual",
+      "group": "Construction",
+      "hypothesis": "Equalize industry budgets then allocate inversely to volatility within each.",
+      "id": 70,
+      "spec": {
+        "exit": "none",
+        "freq": 1,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "parity"
+      },
+      "title": "Industry and risk"
+    },
+    {
+      "control": "reset",
+      "group": "Regimes",
+      "hypothesis": "Move to cash when SPY closes below its 200-day average.",
+      "id": 71,
+      "spec": {
+        "exit": "none",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "trend",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Market trend"
+    },
+    {
+      "control": "reset",
+      "group": "Regimes",
+      "hypothesis": "Halve exposure when SPY loses money over three months.",
+      "id": 72,
+      "spec": {
+        "exit": "none",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "weak",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Negative quarter"
+    },
+    {
+      "control": "reset",
+      "group": "Regimes",
+      "hypothesis": "Halve allocations when fewer than 40% of stocks trade above trend.",
+      "id": 73,
+      "spec": {
+        "exit": "none",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "breadth",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Narrow participation"
+    },
+    {
+      "control": "reset",
+      "group": "Regimes",
+      "hypothesis": "Halve positions when VIX exceeds 25.",
+      "id": 74,
+      "spec": {
+        "exit": "none",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "vix",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Option stress"
+    },
+    {
+      "control": "reset",
+      "group": "Regimes",
+      "hypothesis": "Scale exposure down when quarterly realized SPY volatility exceeds 15%.",
+      "id": 75,
+      "spec": {
+        "exit": "none",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "vol",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Volatility target"
+    },
+    {
+      "control": "reset",
+      "group": "Regimes",
+      "hypothesis": "Halve exposure when short rates exceed the ten-year yield proxy.",
+      "id": 76,
+      "spec": {
+        "exit": "none",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "spread",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Yield inversion"
+    },
+    {
+      "control": "reset",
+      "group": "Regimes",
+      "hypothesis": "Halve risk when SPY is 10% below its trailing annual peak.",
+      "id": 77,
+      "spec": {
+        "exit": "none",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "dd",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Market correction"
+    },
+    {
+      "control": "reset",
+      "group": "Regimes",
+      "hypothesis": "Halve risk when vintage annual inflation exceeds 4%.",
+      "id": 78,
+      "spec": {
+        "exit": "none",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "cpi",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Inflation pressure"
+    },
+    {
+      "control": "reset",
+      "group": "Regimes",
+      "hypothesis": "Halve exposure during year-over-year payroll declines.",
+      "id": 79,
+      "spec": {
+        "exit": "none",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "employment",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Shrinking payrolls"
+    },
+    {
+      "control": "reset",
+      "group": "Regimes",
+      "hypothesis": "Halve exposure above 6% vintage unemployment.",
+      "id": 80,
+      "spec": {
+        "exit": "none",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "jobs",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Elevated unemployment"
+    },
+    {
+      "control": "reset",
+      "group": "Regimes",
+      "hypothesis": "Halve exposure while industrial production is shrinking.",
+      "id": 81,
+      "spec": {
+        "exit": "none",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "output",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Industrial contraction"
+    },
+    {
+      "control": "reset",
+      "group": "Regimes",
+      "hypothesis": "Halve exposure above 2% inflation if production growth is below 1%.",
+      "id": 82,
+      "spec": {
+        "exit": "none",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "stag",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Stagflation risk"
+    },
+    {
+      "control": "reset",
+      "group": "Regimes",
+      "hypothesis": "Cut to cash only when SPY trend is negative and breadth is below 40%.",
+      "id": 83,
+      "spec": {
+        "exit": "none",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "dual",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Joint confirmation"
+    },
+    {
+      "control": "reset",
+      "group": "Regimes",
+      "hypothesis": "Halve allocations on any two warnings from VIX, trend and market drawdown.",
+      "id": 84,
+      "spec": {
+        "exit": "none",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "fear",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Stress consensus"
+    },
+    {
+      "control": "reset",
+      "group": "Regimes",
+      "hypothesis": "Size exposure continuously with participation, reaching full size at 60% breadth.",
+      "id": 85,
+      "spec": {
+        "exit": "none",
+        "freq": 12,
+        "limit": 2,
+        "method": "hold",
+        "regime": "ramp",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Breadth scaling"
+    },
+    {
+      "control": "reset",
+      "group": "Combinations",
+      "hypothesis": "Permanently exclude triggered names for the year and refill vacancies from current ranks as budget allows.",
+      "id": 86,
+      "spec": {
+        "exit": "trail",
+        "freq": 12,
+        "limit": 2,
+        "method": "replace",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Replace trailing stops"
+    },
+    {
+      "control": "reset",
+      "group": "Combinations",
+      "hypothesis": "Permanently exclude triggered names for the year and refill vacancies from current ranks as budget allows.",
+      "id": 87,
+      "spec": {
+        "exit": "ma",
+        "freq": 12,
+        "limit": 2,
+        "method": "replace",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Replace broken trends"
+    },
+    {
+      "control": "reset",
+      "group": "Combinations",
+      "hypothesis": "Permanently exclude triggered names for the year and refill vacancies from current ranks as budget allows.",
+      "id": 88,
+      "spec": {
+        "exit": "rank",
+        "freq": 12,
+        "limit": 2,
+        "method": "replace",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Replace fading leaders"
+    },
+    {
+      "control": "month_growth_hold",
+      "group": "Combinations",
+      "hypothesis": "Permanently exclude triggered names for the year and refill vacancies from current ranks as budget allows.",
+      "id": 89,
+      "spec": {
+        "exit": "vote",
+        "freq": 12,
+        "limit": 2,
+        "method": "replace",
+        "regime": "none",
+        "signal": "growth",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Replace weakening growers"
+    },
+    {
+      "control": "month_growth_hold",
+      "group": "Combinations",
+      "hypothesis": "Permanently exclude triggered names for the year and refill vacancies from current ranks as budget allows.",
+      "id": 90,
+      "spec": {
+        "exit": "sales",
+        "freq": 12,
+        "limit": 2,
+        "method": "replace",
+        "regime": "none",
+        "signal": "growth",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Replace contracting growers"
+    },
+    {
+      "control": "reset",
+      "group": "Combinations",
+      "hypothesis": "Permanently exclude triggered names for the year and refill vacancies from current ranks as budget allows.",
+      "id": 91,
+      "spec": {
+        "exit": "ml04",
+        "freq": 12,
+        "limit": 2,
+        "method": "replace",
+        "regime": "none",
+        "signal": "momentum",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Replace forecast laggards"
+    },
+    {
+      "control": "month_growth_hold",
+      "group": "Combinations",
+      "hypothesis": "Permanently exclude triggered names for the year and refill vacancies from current ranks as budget allows.",
+      "id": 92,
+      "spec": {
+        "exit": "ml12",
+        "freq": 12,
+        "limit": 2,
+        "method": "replace",
+        "regime": "none",
+        "signal": "growth",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Replace downside risks"
+    },
+    {
+      "control": "mix",
+      "group": "Combinations",
+      "hypothesis": "Inverse volatility may diversify a sales and price momentum blend.",
+      "id": 93,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "growth_mom",
+        "size": 12,
+        "weight": "vol"
+      },
+      "title": "Risk-scaled growth leaders"
+    },
+    {
+      "control": "value_mom",
+      "group": "Combinations",
+      "hypothesis": "Equal industry budgets could diversify value plus momentum.",
+      "id": 94,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "value_mom",
+        "size": 12,
+        "weight": "industry"
+      },
+      "title": "Balanced value leaders"
+    },
+    {
+      "control": "quarter_growth",
+      "group": "Combinations",
+      "hypothesis": "Downside weights and a stress screen may cushion sales growth.",
+      "id": 95,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "fear",
+        "signal": "growth",
+        "size": 12,
+        "weight": "down"
+      },
+      "title": "Defensive growth"
+    },
+    {
+      "control": "quarter_quality",
+      "group": "Combinations",
+      "hypothesis": "Combining quality, low volatility sizing and curve protection may limit cyclical losses.",
+      "id": 96,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "spread",
+        "signal": "quality",
+        "size": 12,
+        "weight": "vol"
+      },
+      "title": "Yield-aware quality"
+    },
+    {
+      "control": "quarter_growth",
+      "group": "Combinations",
+      "hypothesis": "Blend growth and predicted six-month resilience to reduce false positives.",
+      "id": 97,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "growth_tail",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Growth with tail filter"
+    },
+    {
+      "control": "quarterly",
+      "group": "Combinations",
+      "hypothesis": "Combine leadership with a forecast of top-quintile return.",
+      "id": 98,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "momentum_ml",
+        "size": 12,
+        "weight": "equal"
+      },
+      "title": "Momentum with ML"
+    },
+    {
+      "control": "quarterly",
+      "group": "Combinations",
+      "hypothesis": "Blend upside and resilience forecasts and weight by inverse risk.",
+      "id": 99,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "none",
+        "signal": "ml_pair",
+        "size": 12,
+        "weight": "vol"
+      },
+      "title": "Two-sided forecasts"
+    },
+    {
+      "control": "quarterly",
+      "group": "Combinations",
+      "hypothesis": "Add industry balance and joint market confirmation to fundamental leadership.",
+      "id": 100,
+      "spec": {
+        "exit": "none",
+        "freq": 4,
+        "limit": 2,
+        "method": "rotate",
+        "regime": "dual",
+        "signal": "leaders",
+        "size": 12,
+        "weight": "industry"
+      },
+      "title": "Diversified breakouts"
+    }
+  ]
+}

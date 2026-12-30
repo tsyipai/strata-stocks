@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><title>Strata · Recovery, exits and validation | Phase 8</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#173341;font:15px/1.52 system-ui,sans-serif;--ink:#123441;--muted:#4b6570;--rule:#d7e0dc;--green:#076e5b}
+header{background:var(--ink);color:white;padding:21px 0 40px;border-top:5px solid #62ccad}
+.wrap{width:min(1130px,92%);margin:auto}.line,nav,.top,.tools,.key{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding-bottom:18px;border-bottom:1px solid #ffffff38;color:#bbded9}.brand{font:bold 26px Georgia,serif;color:white;display:flex;align-items:center;gap:10px}.brand svg{width:30px}
+.eyebrow,label,nav,.tag{font-weight:700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}.eyebrow{color:var(--green)}h1,h2,h3{margin:0;font-family:Georgia,serif;font-weight:normal;line-height:1.14}
+h1{font-size:clamp(34px,4.3vw,55px);margin:24px 0 10px;letter-spacing:-.035em}h2{font-size:clamp(24px,3vw,31px);margin:4px 0}h3{font-size:23px}p{margin:7px 0 0}header p{color:#e2eeef;max-width:800px;font-size:16px}
+section,.panel{border:1px solid #dbe2df;border-radius:14px;background:white;padding:24px;margin:18px 0}main>section:first-child{margin-top:-18px}
+.tools{display:grid;grid-template-columns:1.25fr .7fr 1fr 1.15fr;align-items:end}label{color:var(--muted)}
+select,button{font:600 14px system-ui,sans-serif;padding:10px 12px;border:1px solid #c2d1cf;border-radius:7px;background:white;color:var(--ink);cursor:pointer;max-width:100%;min-width:0}
+select{display:block;width:100%;margin-top:6px}button:hover,select:hover{border-color:var(--green);color:var(--green)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}:focus-visible{outline:3px solid #c3830b;outline-offset:2px}
+.hint,.fine,figcaption{font-size:13px;color:var(--muted)}.hint{margin:14px 0 22px;max-width:950px}.top{margin:10px 0 16px}.tabs{display:flex;gap:6px}
+figure{margin:0}#chart{width:100%;display:block;touch-action:pan-y;cursor:crosshair}#chart text{font:12px system-ui,sans-serif;fill:#526977}
+.key{justify-content:flex-start;gap:10px 24px;margin:9px 0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px}
+.strip{display:flex;align-items:center;gap:15px;padding:10px 0 6px}input[type=range]{min-width:50px;accent-color:var(--green);flex:1}
+output{font-weight:650;font-size:13px;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;margin:14px 0;scrollbar-width:thin}
+table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:12px 10px;text-align:right;border-bottom:1px solid var(--rule)}th{font-size:12px;font-weight:600;background:#f3f6f6;color:var(--muted)}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white;font-weight:600}th:first-child{background:#f3f6f6}tr:last-child td{border-bottom:0}
+.callout{border-left:3px solid #128069;background:#edf7f1;padding:13px 16px;border-radius:0 8px 8px 0;margin:15px 0 0;font-size:14px}
+details{border-top:1px solid var(--rule);padding:13px 0 3px;margin-top:16px}summary{cursor:pointer;font-weight:650;color:var(--green)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{margin:0;border-top:4px solid var(--green)}.panel:last-child{border-top-color:#c57c29}
+.panel p{font-size:14px}.panel h3{margin:6px 0 9px}
+footer{padding:0 0 30px;font-size:13px;color:var(--muted)}
+@media(max-width:750px){.tools{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}section,.panel{padding:16px}.key{font-size:12px;gap:8px 15px}td,th{padding:10px 8px}header p{font-size:14px}nav{font-size:10px}select{font-size:13px;padding:9px 4px}.brand{font-size:22px} .wrap{width:94%}.tabs button{font-size:13px}table{font-size:13px}}
+@media(max-width:410px){.tools{gap:9px}.key{display:grid;grid-template-columns:1fr 1fr;gap:5px}section,.panel{padding:12px}nav{gap:6px}.tag{font-size:9px}select{font-size:12px}.brand svg{width:22px}}
+.tools{grid-template-columns:1fr 2fr 1.25fr .85fr}select{font-weight:550}#reason{margin:18px 0;padding:12px 16px;background:#f1f6f3;border-radius:8px}#reason b{color:#065c4e}
+#matrix td:not(:first-child){font-variant-numeric:tabular-nums;text-align:center;border:2px solid white;border-radius:6px}
+#matrix th{text-align:center}#matrix th:first-child{text-align:left}.up{background:#def2e9;color:#075a41}.down{background:#fae8da;color:#883910}
+#special{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}#special button{padding:6px 11px;font-size:13px}.strip output{min-width:60px}
+.note{color:#607179;font-size:13px;margin-top:12px}#controls tr:first-child td{font-weight:700;color:#006957;background:#edf8f3}
+@media(max-width:850px){.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools label:nth-child(2){grid-column:span 2;grid-row:2}}
+</style></head><body><header><div class="wrap">
+<nav><div class="brand"><svg viewBox="0 0 30 28" aria-hidden="true"><path d="M1 24L15 16 29 24M1 16L15 8 29 16M1 8L15 1 29 8" fill="none" stroke="#76d4b8" stroke-width="2.7"/></svg>Strata</div><span class="tag">Research &nbsp; / &nbsp; Phase 08</span></nav>
+<h1>When to buy back in</h1>
+<p>We tested 170 strategies and ran 30 checks across five countries. None cleared every hurdle. Staged 139 remains the benchmark to beat on the historical stock basket.</p>
+</div></header>
+<main class="wrap">
+<section>
+<div class="tools">
+<label>Test family<select id="family"><option value="L">8 finalists</option><option value="R">50 recovery</option><option value="G">40 gradual</option><option value="M">40 ML</option><option value="S">40 stock exits</option><option value="V">30 country tests</option></select></label>
+<label>Experiment<select id="trial"></select></label>
+<label>Underlying<select id="book"></select></label>
+<label>Years<select id="period"></select></label></div>
+<div id="special"><button data-exp="R034">Rate signal</button><button data-exp="S036">Stock exits</button><button data-exp="M012">Boosting</button><button data-exp="G025">Gradual</button><button data-exp="V001">Japan</button></div>
+<div id="reason" aria-live="polite"></div>
+<div class="top"><div><div class="eyebrow" id="window"></div><h2 id="headline">Growth of $10,000</h2></div>
+<div class="tabs"><button id="wealth" aria-pressed="true">Growth</button><button id="loss" aria-pressed="false">Drawdown</button></div></div>
+<figure><div id="key" class="key"></div><svg role="img" aria-label="Results compared with unscaled equity, trial 139 and staged 139" id="chart"></svg>
+<div class="strip"><output id="date" for="month"></output><input type="range" aria-label="Read values for month" min="0" id="month"></div><figcaption id="caption"></figcaption></figure>
+<div class="scroll" id="controls"></div>
+<p class="fine">Growth is compound annual return after costs. Drawdown is the deepest daily loss from a peak. Sharpe measures excess return relative to volatility. Costs are 0.10% of each dollar traded. The last column raises that to 0.50%. All four monthly controls use the same underlying as the selected rule.</p>
+<div id="compare" class="callout"></div>
+<details><summary>How to read the rules</summary>
+<p>At a monthly review, a loss of at least 6% over 21 sessions cuts the equity target to 20% for 139 or 60% for 140. Staged versions initially make half the cut unless the five-day loss reaches 5%. The original recovery requires positive 63-day momentum and lower recent volatility. Extra Thursday opportunities require a five-day gain, a close above the ten-day average, a cleared exit and confirmation by the chosen signal.</p>
+<p>Gradual rules sell or buy a fraction of the difference between the floor and full exposure at each qualifying check. Machine learning rules use a forecast of a positive 42-day return without an 8% loss. Individual exits test only names already in the monthly stock roster. The aligned basket opens each year at the first January close to enforce the annual limit.</p>
+</details></section>
+<div class="two">
+<div class="panel"><div class="eyebrow">The recovery trade-off</div><h3>2020 and 2022 told different stories</h3><p>R034 uses a positive Treasury yield spread to confirm an early return to stocks. It gained 28.51% on US equities in 2020, ahead of staged 139 at 20.70%. In 2022 it lost 20.72%, compared with a 7.85% loss for staged 139.</p></div>
+<div class="panel"><div class="eyebrow">Individual exits</div><h3>Protection came at a cost</h3><p>26 of 40 sell rules reduced the worst loss on the stock basket over 2021–25. All 40 grew more slowly. The highest annual growth among them was 20.41%, compared with 21.02% for the same basket without extra exits.</p></div>
+</div>
+<section><div class="top"><div><div class="eyebrow">Country tests &nbsp; / &nbsp; 2011–2025</div><h2>Did the US signals travel?</h2></div>
+<label>Compare with<select id="benchmark"><option value="Full">Unscaled fund</option><option value="139S">Staged 139</option><option value="139">Original 139</option><option value="140">Original 140</option><option value="140S">Staged 140</option></select></label></div>
+<p id="countries"></p><div class="scroll" id="matrix"></div><p class="fine">Annual growth difference in percentage points. Select a rule above to explore the corresponding fund. Every comparison uses the same US signal, USD fund returns and Treasury bill rate. Results share market risks.</p>
+</section>
+<section><div class="eyebrow">Evidence review</div><h2>Why no rule advanced</h2>
+<p>The research targets were at least 16% annual growth, at most 20% drawdown and a Sharpe ratio of 0.90 or higher. No new rule reached all three in its primary evaluation. We also required an advantage over the existing controls after allowing for the number of rules tested.</p>
+<details><summary>Selection and uncertainty</summary><p>US market strategies used 1980–99 for development, 2000–10 for selection and 2011–25 for assessment. Stock rules used 2011–15, 2016–20 and 2021–25 respectively. Other views overlap or include earlier selection data. The original trials came from prior research on this history. No strategy passed the growth test after 10,000 paired resamples in 12-month blocks.</p></details>
+<details><summary>What the models learned</summary><p>We refit each January using 15 years of earlier weekly observations with fully known outcomes. Logistic regression, random forests, gradient boosting and their average were each tested with and without industry features. All eight had higher squared probability error than historical frequencies over 2011–25. Even the strongest forecast had 2.54% more error.</p></details>
+<details><summary>Prices and data limits</summary><p>We checked French market and industry returns, FRED yields, Cboe volatility, adjusted ETF prices and the archived historical stock roster. Delays reduce timing bias. Revisions and the publication lag of research indices limit live use. The country funds survived through the study period. This study contains no post-registration performance.</p></details>
+</section><footer>Strata &nbsp; / &nbsp; Phase 8 &nbsp; · &nbsp; Historical simulations through December 2025 &nbsp; · &nbsp; All ten 2027 paper portfolios frozen</footer></main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id), val=id=>el(id).value;
+const usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const pct=(x,n=2)=>(100*x).toFixed(n)+'%',sign=x=>(x>0?'+':'')+x.toFixed(2);
+const colors=['#64717d','#06765e','#ad560d','#4156b2','#933c73'];
+let mode='wealth',series,ids,labels,book,points,axis;
+function table(where,headers,rows){
+ const cells=(list,tag)=>'<tr>'+list.map(a=>'<'+tag+'>'+a+'</'+tag+'>').join('')+'</tr>';
+ el(where).innerHTML='<table><thead>'+cells(headers,'th')+'</thead><tbody>'+rows.map(r=>cells(r,'td')).join('')+'</tbody></table>';
+}
+const legend=i=>'<span class="sw" style="background:'+colors[i]+'"></span>'+labels[i];
+function plot(){
+ const wealth=mode==='wealth',n=book.months.length;
+ series=ids.map(id=>[wealth?10000:0,...book[mode][id]]);
+ el('headline').textContent=wealth?'Growth of $10,000':'Loss from the prior peak';
+ el('caption').textContent=wealth?'Month-end balances after fees. Move the slider to inspect a date.':'Deepest daily drawdown reached each month, relative to all earlier peaks. Move the slider to inspect a date.';
+ for(const k of ['wealth','loss'])el(k).setAttribute('aria-pressed',mode===k);
+ const svg=el('chart'),w=Math.max(244,svg.clientWidth),h=w>600?302:240;
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.style.height=h+'px';
+ const max=Math.max(...series.flat().map(Math.abs)),raw=max/4,unit=10**Math.floor(Math.log10(raw));
+ const step=[1,1.5,2,2.5,3,4,5,6,8,10].find(s=>s>=raw/unit)*unit,lim=step*4;
+ const left=w>450?66:51,right=w-17,top=15,bottom=h-30;
+ axis={left,right,n};const X=i=>left+(right-left)*i/n,Y=v=>top+(bottom-top)*(wealth?1-v/lim:-v/lim);
+ const text=(x,y,t,a='middle')=>'<text text-anchor="'+a+'" x="'+x+'" y="'+y+'">'+t+'</text>';
+ let lines='';
+ for(let i=0;i<=4;i++){
+ const z=i*step*(wealth?1:-1),y=Y(z);
+ lines+='<path d="M '+left+' '+y+' H '+right+'" stroke="#dfe6e5"/>'+text(left-8,y+4,wealth?(i?'$'+(z>=1e6?(z/1e6)+'m':(z/1000)+'k'):'$0'):(z/100)+'%','end')}
+ const years=n/12,space=Math.max(2,Math.floor((right-left)/74));
+ const stepYear=[1,2,3,5,7,10,15,25].find(z=>z*space>=years-1);
+ for(let j=0;j<years;j+=stepYear)lines+=text(X(12*j),h-4,book.months[12*j].slice(0,4));
+ points=series.map(v=>v.map((s,i)=>[X(i),Y(s)]));
+ lines+=points.map((q,i)=>'<polyline stroke="'+colors[i]+'" stroke-width="'+(i==1?2.6:2)+'" '+(i==0||i==4?'stroke-dasharray="5 4"':'')+' fill="none" stroke-linejoin="round" points="'+q.map(c=>c.map(k=>k.toFixed(2)).join(',')).join(' ')+'"/>').join('');
+ svg.innerHTML=lines+'<g id="cursor"></g>';readout()
+}
+function readout(){
+ const j=Number(val('month'))+1,x=points[0][j][0];
+ el('date').textContent=book.months[j-1];
+ el('key').innerHTML=labels.map((l,i)=>'<span>'+legend(i)+' &nbsp;'+(mode=='wealth'?usd(series[i][j]):pct(series[i][j]/10000))+'</span>').join('');
+ el('cursor').innerHTML='<path stroke="#91a5ac" d="M '+x+' 10 V '+(el('chart').clientHeight-30)+'"/>'+points.map((q,i)=>'<circle cx="'+x+'" cy="'+q[j][1]+'" r="3.5" fill="'+colors[i]+'" stroke="white"/>').join('');
+}
+function inspect(e){
+ const x=e.clientX-el('chart').getBoundingClientRect().left;
+ el('month').value=Math.round((x-axis.left)/(axis.right-axis.left)*axis.n)-1;readout()
+}
+el('chart').onpointermove=inspect;el('chart').onpointerdown=inspect;
+for(const k of ['wealth','loss'])el(k).onclick=()=>{mode=k;plot()};
+const names={us:'US market',J:'Aligned basket J',spy:'SPY',history:'US long history',EWJ:'Japan',EWG:'Germany',EWU:'United Kingdom',EWC:'Canada',EWZ:'Brazil'};
+const factors={Trend:'positive 21-day return',Mean:'above the 50-day average',Volatility:'lower short-term volatility',Breadth:'eight or more industries gaining',Leadership:'cyclicals leading defensives',Credit:'narrowing corporate spreads',Rates:'positive Treasury spread',Volume:'more volume on rising days',Term:'VIX below three-month volatility',Majority:'majority confirmation'};
+const titles={Full:'Unscaled',139:'139',140:'140','139S':'Staged 139','140S':'Staged 140','139H':'Half-return 139'};
+const families={R:'Recovery',G:'Gradual sizing',M:'Machine learning',S:'Individual exits',V:'Country test'};
+function describe(k){
+ let t=data.cases[k].title;
+ if(k.startsWith('M')||k.startsWith('R')){
+ const [name,p]=t.split(' · ');
+ if(factors[name])return titles[p]+' · '+factors[name];
+ const [alg,set]=name.split('_');return titles[p]+' · '+({gb:'Boosting',logit:'Logistic',avg:'Ensemble',rf:'Forest'}[alg])+(set=='basic'?' · price':' · price + industries')
+ }
+ if(k.startsWith('V')){const x=data.cases[k];return x.policy+' · '+names[x.book]}
+ return t
+}
+function options(id,arr,select){
+ el(id).replaceChildren(...arr.map(([k,n])=>new Option(n,k)));
+ if(arr.some(([k])=>k==select))el(id).value=select
+}
+const entries=Object.entries(data.cases);
+function choose(key){
+ const f=val('family'),list=f=='L'?Object.values(data.slots):entries.filter(([k,a])=>a.family==f).map(([k])=>k);
+ options('trial',list.map(k=>[k,k+' · '+describe(k)]),key);
+ changeTrial()
+}
+function changeTrial(){
+ const x=data.cases[val('trial')];
+ const keys=x.family=='V'?[x.book]:x.family=='S'?['J']:['us','J','spy','history'];
+ options('book',keys.map(k=>[k,names[k]]),x.book);periods(x.period)
+}
+function periods(p){
+ const keys=val('book')=='history'?['1980-25']:['2011-25','2021-25'];
+ options('period',keys.map(k=>[k,k.slice(0,4)+'–2025']),p);update()
+}
+function update(){
+ const k=val('trial'),x=data.cases[k],policy=x.policy,q=val('book'),period=val('period');
+ book=data.books[q+period];const s=book.stats,w=s[policy],baseline=s.Full;
+ ids=['Full',policy,'139','139S'];labels=[q=='J'?'Basket J':'Unscaled',policy,'139','Staged 139'];
+ const official=x.period==period&&x.book==q;
+ el('window').textContent=names[q]+' · '+el('period').selectedOptions[0].text+(official?' · Primary view':' · Additional view');
+ const msg=x.family=='V'?'Locked US signal on '+names[q]:x.locked?'Chosen before assessment':'Exploratory comparison';
+ el('reason').innerHTML='<b>'+k+' &nbsp; / &nbsp; '+families[x.family]+'</b> &nbsp; '+describe(policy)+'<div class="fine">'+msg+(x.family=='S'&&period=='2011-25'?' · Includes development and selection years':'')+'</div>';
+ const all=[policy,'Full','139','139S','140','140S'];
+ table('controls',['Strategy','Growth / yr','Drawdown','Sharpe','Final value','Growth at 0.50% fees'],all.map(i=>{
+ const a=s[i],j=ids.indexOf(i);return [j<0?titles[i]:legend(j),pct(a.cagr),pct(-a.drawdown),a.sharpe.toFixed(3),usd(a.terminal),pct(a.stress_cagr)]
+ }));
+ const best=all.slice(1).sort((a,b)=>s[b].cagr-s[a].cagr)[0],delta=w.cagr-s[best].cagr;
+ el('compare').textContent=policy+' earned '+sign((w.cagr-baseline.cagr)*100)+' percentage points of annual growth versus the unscaled underlying. '+(Math.abs(delta)<.000001?'It matched the leading control, '+titles[best]+'.':'The gap versus the highest-growth control ('+titles[best]+') was '+sign(delta*100)+' points.')+' '+(w.target?'It met the three numerical targets in this view.':'It missed at least one numerical target in this view.');
+ el('month').max=book.months.length-1;el('month').value=el('month').max;plot()
+}
+function go(id){el('family').value=id[0];choose(id)}
+function matrix(){
+ const funds=['EWJ','EWG','EWU','EWC','EWZ'],policies=Object.values(data.slots).filter(i=>i[0]!='S');
+ let wins=0,both=0;
+ table('matrix',['Rule',...funds.map(f=>names[f])],policies.map(k=>[k,...funds.map(f=>{
+ const s=data.books[f+'2011-25'].stats,a=s[k],b=s[val('benchmark')],d=100*(a.cagr-b.cagr);
+ if(d>0)wins++;if(d>0&&a.drawdown<b.drawdown)both++;
+ const id=entries.find(([i,v])=>i[0]=='V'&&v.policy==k&&v.book==f)[0];
+ return '<button class="'+(d>0?'up':'down')+'" data-id="'+id+'" aria-label="'+id+' '+k+' '+names[f]+' '+sign(d)+' points">'+sign(d)+'</button>'
+ })]));
+ document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{go(b.dataset.id);el('family').scrollIntoView({block:'center'})});
+ el('countries').textContent=wins+' of 30 tests earned more than the selected benchmark. '+both+' also reduced the worst peak-to-trough loss.'
+}
+el('family').onchange=()=>choose();el('trial').onchange=changeTrial;
+el('book').onchange=()=>periods(val('period'));el('period').onchange=update;
+el('month').oninput=readout;el('benchmark').onchange=matrix;
+document.querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>go(b.dataset.exp));
+choose('R034');matrix();window.addEventListener('resize',plot)
+</script></body></html>

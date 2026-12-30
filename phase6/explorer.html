@@ -1,0 +1,151 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strata · 300 market exposure experiments</title>
+<style>
+:root{--navy:#123441;--green:#067463;--muted:#516674;--accent:#b04a30;--edge:#d5e1df;--fog:#f4f6f3}
+*{box-sizing:border-box}body{margin:0;background:var(--fog);font:15px/1.5 system-ui,sans-serif;color:var(--navy);font-variant-numeric:tabular-nums}
+header,main{width:min(1120px,93%);margin:auto}
+header,.row,.form,.legend,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid var(--edge)}
+.brand{font-weight:800;font-size:17px;letter-spacing:.2em}
+.eyebrow,header small,.cap,label,th{font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.eyebrow{margin:32px 0 10px;color:var(--green)}h1,h2,h3{font:400 31px/1.1 Georgia,serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1{font-size:clamp(35px,4.4vw,56px)}.lead{font-size:18px;max-width:970px;margin:13px 0 24px}
+p{color:var(--muted);margin:10px 0}strong{color:var(--navy)}
+section{padding:25px 28px;background:white;border:1px solid var(--edge);border-radius:12px;margin:19px 0}
+select,button,input{max-width:100%;font:600 14px system-ui;color:var(--navy);border:1px solid #bacbc9;border-radius:6px;padding:9px;background:white}
+select,button{cursor:pointer}button:hover{border-color:var(--green);background:#eef9f5}button:disabled{opacity:.45;cursor:default}button.active{background:var(--navy);color:white;border-color:var(--navy)}
+label{display:block;margin-bottom:4px;font-size:10px}.form{justify-content:flex-start;gap:10px}.form>div{max-width:100%}
+#mode{display:flex;gap:5px}#mode button{font-size:12px;padding:7px 11px}
+.tiles{background:var(--navy);color:white;display:grid;grid-template-columns:repeat(4,1fr);border-radius:9px;padding:17px 0;margin:17px 0}
+.tiles>div{border-left:1px solid #40626b;padding:0 21px}.tiles>div:first-child{border:0}
+.tiles small{color:#cee3e5;font-size:13px}.tiles b{font:400 31px/1.32 Georgia,serif;display:block}.tiles span{display:block;font-size:12px;color:#b4d7d1}
+#plot{width:100%}svg{display:block}.legend{justify-content:flex-start;font-size:13px;gap:20px}.legend span{display:flex;align-items:center;gap:7px}.legend i{display:block;width:19px;height:3px}
+.note,details{font-size:14px;color:var(--muted)}.insight{margin-top:14px;border-left:3px solid var(--green);padding:12px 15px;background:#ecf5f0}
+#status{color:var(--green);font-size:11px;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
+.wrap{max-width:100%;overflow:auto;margin:15px 0}
+table{border-collapse:collapse;text-align:right;width:100%;font-size:14px}
+th,td{vertical-align:middle;padding:11px 8px;border-bottom:1px solid var(--edge);white-space:nowrap}td:first-child,th:first-child{text-align:left}
+th{font-size:10px;letter-spacing:.05em}#ranking td:nth-child(2),#ranking th:nth-child(2){text-align:left}
+#ranking td:nth-child(2){max-width:345px;white-space:normal}
+td button{font-size:12px;padding:6px 10px;color:var(--green)}tr.chosen{background:#eaf6f2}
+#pages{color:var(--muted)}.split{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.split section{margin:0;min-width:0}h3{font-size:27px}
+summary{cursor:pointer;font-weight:650;color:var(--navy)}details{margin:17px 0 2px}
+footer{padding:0 0 36px;font-size:13px;color:var(--muted)}#jump{width:82px}
+@media(max-width:840px){.split{grid-template-columns:1fr}.tiles>div{padding:0 11px}.tiles b{font-size:25px}section{padding:18px}.legend{gap:12px}}
+@media(max-width:620px){header small{text-align:right;max-width:130px;font-size:10px}.eyebrow{font-size:10px;margin-top:23px}.lead{font-size:16px}.tiles{grid-template-columns:1fr 1fr;row-gap:15px}.tiles>div:nth-child(3){border:0}.tiles small{font-size:12px}.tiles span{font-size:11px}section{padding:16px 12px}.legend{font-size:11px;gap:8px}.legend i{width:13px}h2{font-size:27px}td,th{padding:9px 6px}.form{gap:8px}#ranking td:nth-child(2){min-width:160px}.note{font-size:13px}.form button,select,input{font-size:13px}.insight{padding:10px 12px}}
+</style></head>
+<body><header><div class="brand"><svg width="25" height="25" viewBox="0 0 26 26" fill="#007563" aria-hidden="true"><path d="M0 22V15L8 9V16ZM9 22V10L17 4V16ZM18 22V6L26 0V16Z"/></svg>STRATA</div><small>Research &nbsp; / &nbsp; Phase 06</small></header>
+<main>
+<div class="eyebrow">300 experiments &nbsp; · &nbsp; 1980–2025 &nbsp; · &nbsp; 11,595 sessions</div>
+<h1>Smaller drawdowns came at a cost</h1>
+<p class="lead">The strategy selected before the final test cut the market’s worst drawdown by 30%. It also gave up 3.82 percentage points of annualized return. None of the 300 rules met all three goals on the historical version of portfolio J.</p>
+<section id="top">
+<div class="row"><div><div id="status"></div><h2 id="title"></h2></div>
+<div><label for="book">Underlying portfolio and window</label><select id="book">
+<option value="us">US market · 2011–25</option><option value="J">Historical J · 2011–25</option>
+<option value="spy">SPY · 2011–25</option><option value="history">US market · 1980–2025</option></select></div></div>
+<p id="rule" class="note"></p><div class="tiles" id="metrics" aria-live="polite"></div>
+<div class="row"><div class="legend"><span><i style="background:#077462"></i><span id="current"></span></span><span><i style="background:#203948"></i>Fully invested</span><span><i style="background:#c7924f"></i>80% equity</span></div>
+<div id="mode"><button class="active" id="wealth" aria-pressed="true">Wealth</button><button id="draw" aria-pressed="false">Drawdown</button></div></div>
+<div id="plot"></div>
+<p class="note" id="explain"></p><div class="insight note" id="impact"></div>
+<details><summary>Costs, warnings and missed rallies</summary><p id="cost"></p><p>All comparisons use the same broad-market warning target. An alert means 75% equity exposure or less. A false alert means the market did not close at least 10% below the entry price within three months. The last two months lack full labels. A missed rally counts a month in which the underlying portfolio gained at least 5% while the model targeted at most 75% equity. The model can still participate in part of that gain.</p></details>
+</section>
+<section>
+<div class="row"><h2>Explore all 300 trials</h2><button id="reset">Return to finalist #277</button></div>
+<p class="note">Only #277 was selected before the final comparison. Any other trial viewed here is exploratory. The table follows the underlying portfolio selected above.</p>
+<div class="form">
+<div><label for="family">Family</label><select id="family"><option value="">All families</option></select></div>
+<div><label for="sort">Rank by</label><select id="sort"><option value="id">Trial number</option><option value="sharpe">Highest Sharpe</option><option value="cagr">Highest return</option><option value="drawdown">Smallest drawdown</option></select></div>
+<div><label for="jump">Trial #</label><input id="jump" type="number" min="1" max="300" value="277"></div><div><label for="open">Inspect</label><button id="open">View trial</button></div></div>
+<div class="wrap"><table id="ranking"><thead><tr><th>Trial</th><th>Rule</th><th>CAGR</th><th>Max drop</th><th>Sharpe</th><th>Equity</th><th>Goals met</th></tr></thead><tbody id="trials"></tbody></table></div>
+<div class="row"><span id="pages"></span><div class="form"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+</section>
+<div class="split">
+<section><h3>Five downturns</h3><p class="note">US market only. Each window starts with a fresh peak. Figures are the largest daily declines from a prior high.</p>
+<div class="wrap"><table><thead><tr><th>Window</th><th>Market</th><th id="code"></th><th>Relief</th></tr></thead><tbody id="crises"></tbody></table></div>
+<p class="note">The first three periods helped train or select the strategy. The 2020 and 2022 episodes fall within the final test.</p></section>
+<section><h3>What survived the checks?</h3>
+<p><strong>The finalist lost growth.</strong> At the same average equity exposure of 73.8%, a constant allocation returned 10.75% a year versus the finalist’s 10.11% on the US market. The constant weight uses hindsight and serves only as a diagnostic.</p>
+<p><strong>Two recovery rules stood out.</strong> Trials #139 and #140 met the goals on the market and SPY. Delaying action by one month erased the market drawdown benefit. Neither met all three goals on historical J.</p>
+<p><strong>Forecasting remained difficult.</strong> None of 20 probability models demonstrated a reliable reduction in error after adjustment for multiple comparisons.</p>
+</section></div>
+<section><h3>Study design</h3>
+<p>We ranked rules within six families using 1980–99 and selected one finalist from the six nominees using 2000–10. Goals were at least 20% less peak-to-trough loss, no reduction in compound annual return (CAGR), and a higher Sharpe ratio based on daily returns above the bill rate. The final test covers 2011–25.</p>
+<p class="note">The broad US market is a research proxy from the Kenneth French Data Library. The market and industry histories are retrospective. Industry breadth has a 21-session lag. FRED and Cboe series have a seven-day minimum lag. Actual historical publication dates and corrections can differ. A historical version of portfolio J provides a stock-level comparison and includes its own trading costs. The extra exposure adjustment costs 0.10% of dollars shifted into or out of equities. Bills earn the historical cash proxy.</p>
+<p class="note">These results concern the timing of exposure. No individual holdings or orders were changed. Previous research has used the final years, so the results still need forward testing.</p></section>
+<footer>Strata · December 2026 &nbsp; / &nbsp; Research only &nbsp; / &nbsp; All ten 2027 portfolios remain frozen</footer></main>
+<script>
+const {trials,books,leader,crises}=__DATA__;
+const $=id=>document.getElementById(id),pct=(x,n=2)=>(100*x).toFixed(n)+'%',dollar=n=>'$'+Math.round(n).toLocaleString('en-US'),diff=x=>(x>0?'+':'')+(x*100).toFixed(2)+' pp';
+const row=c=>'<tr>'+c.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+let id=leader,page=0,mode='wealth',key='us';
+const detail={
+ 277:'Combine 20% of the 252-day trend rule with 80% of the 8% volatility target. The volatility rule keeps at least half of the portfolio in equities.',
+ 139:'After a 21-session loss of at least 6%, cut equity to 20%. Restore exposure when that trigger clears, 63-session return is positive and 21-session volatility is below 126-session volatility.',
+ 140:'After a 21-session loss of at least 6%, cut equity to 60%. Restore exposure when that trigger clears, 63-session return is positive and 21-session volatility is below 126-session volatility.'
+};
+for(const fam of new Set(trials.map(t=>t.family)))$('family').append(new Option(fam,fam));
+function plot(){
+ const el=$('plot'),w=el.clientWidth,h=w<540?205:275,L=51,R=w-11,T=20,B=h-29,draw=mode==='draw';
+ const book=books[key],size=book.dates.length,paths=[0,-1,id].map(k=>[10000,...book.curves[k]]);
+ if(draw)paths.forEach(a=>{let top=10000;for(let i=0;i<a.length;i++){top=Math.max(top,a[i]);a[i]=a[i]/top-1}});
+ const high=draw?0:Math.max(...paths.flat()),low=draw?Math.floor(Math.min(...paths.flat())*10)/10:0;
+ const step=draw?.1:Math.pow(10,Math.floor(Math.log10(high/4))),max=draw?0:Math.ceil(high/step)*step;
+ const y=v=>B-(v-low)*(B-T)/(max-low),x=i=>L+(R-L)*i/size;
+ const txt=(a,b,t,align='end')=>'<text x="'+a+'" y="'+b+'" fill="#536872" text-anchor="'+align+'" font-size="11">'+t+'</text>';
+ let svg='<svg role="img" aria-label="Monthly comparison of trial, baseline and 80 percent allocation" viewBox="0 0 '+w+' '+h+'">';
+ for(let k=0;k<=4;k++){
+   const v=low+(max-low)*k/4;
+   svg+='<path stroke="#dce5e3" d="M'+L+' '+y(v)+'H'+R+'"/>'+txt(L-6,y(v)+4,draw?pct(v,1):v>=1000000?'$'+(v/1e6).toFixed(1)+'m':v?'$'+Math.round(v/1000)+'k':'$0');
+ }
+ const first=Number(book.dates[0].slice(0,4)),gap=key==='history'?(w<540?10:5):(w<540?5:2);
+ for(let i=0;i<size-12;i+=12*gap)svg+=txt(x(i),h-6,first+i/12,i===0?'start':'middle');
+ svg+=txt(R,h-6,'2025');
+ paths.forEach((a,k)=>{
+   const color=['#203948','#c7924f','#077462'][k];
+   svg+='<polyline fill="none" stroke-linejoin="round" stroke="'+color+'" stroke-width="'+(k===2?2.8:1.7)+'" points="'+a.map((v,i)=>x(i).toFixed(2)+','+y(v).toFixed(2)).join(' ')+'"/>';
+ });
+ el.innerHTML=svg+'</svg>';
+ $('explain').textContent=draw?'The chart uses month-end peaks and balances. The figures above use daily values, so they capture losses that reversed before month-end.':'Growth of $10,000 after trading costs, measured at each month-end. Maximum drawdown above uses daily balances.';
+}
+function metrics(){
+ const a=books[key].metrics,s=a[id],b=a[0],t=trials[id-1];
+ $('status').textContent=(id===leader?'Locked finalist':'Exploratory trial')+' · #'+id+' · '+t.family;
+ $('title').textContent=id===277?'Trend and volatility control':t.title;
+ $('rule').textContent=detail[id]||((t.family==='Combination'?'Combine the equity weights of the two specified trials. Gradual variants cap increases at 10 percentage points per month.':'Equity exposure is reviewed monthly. Remaining funds earn the historical bill rate.'));
+ const tile=(n,v,c)=>'<div><small>'+n+'</small><b>'+v+'</b><span>Baseline '+c+'</span></div>';
+ $('metrics').innerHTML=tile('Annual return',pct(s.cagr),pct(b.cagr))+tile('Max drawdown',pct(-s.drawdown),pct(-b.drawdown))+tile('Sharpe ratio',s.sharpe.toFixed(2),b.sharpe.toFixed(2))+tile('Ending value',dollar(s.terminal),dollar(b.terminal));
+ $('current').textContent='Trial #'+id;
+ $('impact').textContent='Annual return change of '+diff(s.cagr-b.cagr)+' and '+pct(Math.abs(s.ddRelief),1)+(s.ddRelief>=0?' less':' more')+' drawdown versus full exposure. Average equity weight was '+pct(s.exposure,1)+'. '+(s.meetsTarget?'All three economic targets were met in this sample.':'At least one economic target was missed in this sample.');
+ $('cost').textContent='The model paid '+dollar(s.fees)+' in additional fees. Increasing the cost from 0.10% to 0.50% reduced its annual return to '+pct(s.cagr50bp)+'. With zero interest on reserve cash at normal costs, annual return was '+pct(s.cagrZeroCash)+'. The rule flagged '+s.hits+' of '+(s.hits+s.misses)+' overlapping decline windows, raised '+s.falseAlerts+' false alerts and was underweight in '+s.missedRallies+' strong rally months.';
+ $('code').textContent='#'+id;
+ $('crises').innerHTML=crises.filter(d=>d.id===id).map(d=>{const base=crises.find(b=>b.period===d.period&&b.id===0);return row([d.period,pct(-base.drawdown,1),pct(-d.drawdown,1),pct(1-d.drawdown/base.drawdown,1)])}).join('');
+ plot();
+}
+function list(){
+ const a=books[key].metrics,order=$('sort').value;
+ let rows=trials.filter(t=>!$('family').value||t.family===$('family').value);
+ if(order!=='id')rows.sort((l,r)=>(a[r.id][order]-a[l.id][order])*(order==='drawdown'?-1:1));
+ const start=page*8,end=Math.min(rows.length,start+8);
+ $('pages').textContent=(start+1)+'–'+end+' of '+rows.length;
+ $('prev').disabled=page===0;$('next').disabled=end===rows.length;
+ $('trials').innerHTML=rows.slice(start,end).map(t=>{const s=a[t.id];return row(['<button data-id="'+t.id+'">#'+t.id+'</button>',t.title,pct(s.cagr),pct(-s.drawdown),s.sharpe.toFixed(2),pct(s.exposure,1),s.meetsTarget?'Yes':'No']).replace('<tr>',t.id===id?'<tr class="chosen">':'<tr>')}).join('');
+ $('trials').querySelectorAll('button').forEach(b=>b.onclick=()=>choose(+b.dataset.id));
+}
+function choose(n){
+ if(!Number.isInteger(n)||n<1||n>300){$('jump').reportValidity();return}
+ id=n;$('jump').value=n;metrics();list();$('top').scrollIntoView();
+}
+$('book').onchange=()=>{key=$('book').value;page=0;metrics();list()};
+$('reset').onclick=()=>choose(leader);
+$('open').onclick=()=>choose(+$('jump').value);
+$('jump').onkeydown=e=>{if(e.key==='Enter')choose(+$('jump').value)};
+$('prev').onclick=()=>{page--;list()};
+$('next').onclick=()=>{page++;list()};
+for(const k of ['family','sort'])$(k).onchange=()=>{page=0;list()};
+for(const k of ['wealth','draw'])$(k).onclick=()=>{mode=k;for(const other of ['wealth','draw']){$(other).classList.toggle('active',other===mode);$(other).setAttribute('aria-pressed',String(other===mode))}plot()};
+window.addEventListener('resize',plot);
+metrics();list();
+</script></body></html>

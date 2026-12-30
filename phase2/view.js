@@ -1,0 +1,423 @@
+/* Historical trial accounts only. No changes to the paper experiment or its settings. */
+window.renderPhase2 = function renderPhase2(container, payload) {
+  const host=document.createElement('div');
+  container.replaceChildren(host);
+  const root=host.attachShadow({mode:'open'});
+  const el=id=>root.getElementById(id);
+  const {trials,controls,dates,spy,qqq,reviews}=payload;
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const cash=(v,d=0)=>Number.isFinite(v)?v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:d,minimumFractionDigits:d}):'—';
+  const dec=(v,d=2)=>Number.isFinite(v)?v.toFixed(d):'—';
+  const pct=(v,signed=true,d=2,unit='%')=>!Number.isFinite(v)?'—':
+    (Math.abs(v)*100<.5*10**-d?'':v<0?'−':signed?'+':'')+(Math.abs(v)*100).toFixed(d)+unit;
+  const rate=v=>pct(v,false,1);
+  const gain=(v,u='%')=>'<span class="'+(v<0?'loss':v>0?'gain':'')+'">'+pct(v,true,2,u)+'</span>';
+  const gap=(a,b)=>gain(a-b,' pp');
+  const date=d=>new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+  const names={
+    annual:'Annual momentum',quarter_growth:'Quarterly growth',quarter_quality:'Quarterly profitability',
+    monthly:'Monthly momentum',quarterly:'Quarterly momentum',semiannual:'Semiannual momentum',
+    reset:'Momentum with monthly weight resets',month_growth_hold:'Growth with monthly weight resets',
+    lowvol:'Low volatility',growth:'Sales growth',quality:'Profitability',value:'Value',
+    monthly_growth:'Monthly growth',mix:'Growth and momentum',value_mom:'Value and momentum'
+  };
+  const controlName=key=>names[key]||key.replace(/_/g,' ');
+  const control=t=>controls[t.control].output;
+  const delta=t=>t.output.summary.cagr-control(t).summary.cagr;
+  const option=(key,s)=>'<option value="'+esc(key)+'">'+esc(s)+'</option>';
+  const table=(heads,rows,caption)=>'<div class="scroll" tabindex="0" role="region" aria-label="'+esc(caption)+'"><table><thead><tr>'+
+    heads.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  const icon=(path,size=16)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+  const arrow=next=>icon(next?'m9 6 6 6-6 6':'m15 6-6 6 6 6',18);
+  const ready=trials.filter(t=>t.output?.nav?.length&&controls[t.control]?.output);
+  if(!ready.length){
+    root.innerHTML='<p role="status">No completed trial accounts are available. The 2027 paper experiment remains frozen.</p>';
+    return;
+  }
+  root.innerHTML=`<style>
+    :host{display:block;font:14px/1.5 Inter,Arial,sans-serif;font-variant-numeric:tabular-nums;color:#14223b;--blue:#2458de;--muted:#556882;--line:#e1e7f1;--soft:#f5f8fc}
+    *{box-sizing:border-box;min-width:0}h1,h2,h3,p{margin:0}h1,h2,h3,b,strong{font-weight:645;letter-spacing:-.025em}
+    h1{font-size:clamp(25px,3vw,30px);letter-spacing:-.04em;line-height:1.28}h2{font-size:20px;line-height:1.32}h3{font-size:16px}
+    p{line-height:1.6;color:var(--muted);overflow-wrap:anywhere}p+p{margin-top:7px}small,.sub{font-size:12.5px;color:var(--muted)}strong{color:#152542}
+    button,select,input{font:inherit;color:inherit;border:none;background:none;padding:0;line-height:1.45}
+    button,summary,select{cursor:pointer}button:hover{color:var(--blue)}button:disabled{opacity:.4;cursor:default}
+    :focus-visible{outline:3px solid #78a1ff;outline-offset:2px}svg{display:block;flex:none}
+    .row,.line,.badge,.tag,.legend button,.choose{display:flex;align-items:center;gap:9px}
+    .row{justify-content:space-between;flex-wrap:wrap}.line{flex-wrap:wrap}.gain{color:#00785e}.loss{color:#b93648}
+    .heading{padding:26px 0 21px;gap:13px}.heading p,.card p.intro{margin-top:5px}
+    .badge,.tag{font-size:12px;color:#2053c5;font-weight:590;background:#edf3ff;padding:4px 8px;border-radius:6px;gap:6px}
+    .badge{background:#fff;border:1px solid #d9e2f3;border-radius:9px;font-size:13px;padding:9px 13px;color:#3b547b}
+    .card{border-radius:15px;border:1px solid var(--line);background:white;box-shadow:0 2px 5px #16295204;overflow:hidden}
+    .dashboard{display:grid;grid-template-columns:minmax(280px,29%) minmax(0,1fr);gap:18px;align-items:stretch}
+    aside{display:flex;flex-direction:column}.filters{padding:16px;display:grid;gap:10px}.filters h2{font-size:17px}
+    input,select,.choose{background:white;border:1px solid #d7e0ed;border-radius:8px;font-size:13px;font-weight:520;padding:9px 10px;color:#233a59;min-height:39px}
+    select:hover,input:hover,.choose:hover{border-color:#9fb5df}.find{position:relative}.find svg{position:absolute;left:11px;top:11px;color:var(--muted)}
+    .find input{width:100%;padding-left:34px;font-weight:430}.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .controls select{width:100%;font-size:12.5px;padding-inline:7px}
+    .listhead{padding:8px 16px;border-block:1px solid var(--line);background:var(--soft);font-size:12px;color:var(--muted);font-weight:550}
+    #list{height:0;flex:1 1 0px;contain:size;overflow:auto;scrollbar-width:thin;scrollbar-color:#c9d5e9 transparent}
+    #list button{display:grid;grid-template-columns:1fr auto;width:100%;gap:2px 8px;align-items:center;text-align:left;padding:13px 16px;border-bottom:1px solid #edf1f7}
+    #list button:focus-visible{outline-offset:-3px}#list button:hover{background:#f5f8ff}
+    #list button[aria-pressed=true]{background:#edf3ff;box-shadow:inset 3px 0 var(--blue);color:#174ac9}
+    #list b{font-size:13.5px;line-height:1.4;overflow-wrap:anywhere;font-weight:585}
+    #list small{grid-column:1/-1}#list span{font-size:13px;font-weight:580}
+    .choose{display:none;width:100%;justify-content:space-between}.empty{padding:20px}
+    .plotcard,.detail{padding:clamp(17px,2vw,25px)}.plotcard h2{margin-top:8px;font-size:clamp(20px,2vw,24px)}
+    .plotcard .intro{min-height:30px}.arrows{display:flex;gap:5px}.arrows button{padding:6px;border:1px solid var(--line);border-radius:7px}
+    .metrics{display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:14px;margin:17px 0 20px;border-top:1px solid var(--line);padding-top:16px}
+    .metric small{font-size:12.5px;color:var(--muted)}.metric b{display:block;font-size:clamp(18px,1.8vw,25px);margin-top:1px;letter-spacing:-.04em}
+    .switch{display:flex;gap:2px;background:#eff3fa;border-radius:9px;padding:3px}.switch button{font-size:12.5px;color:#49617e;font-weight:540;border-radius:6px;padding:6px 10px}
+    .switch button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #142c501f;color:#174bc6}
+    .legend{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0 8px}
+    .legend button{font-size:12px;font-weight:550;color:var(--muted);gap:6px}
+    .legend i{display:inline-block;width:15px;height:3px;border-radius:1px}.legend b{display:block;margin:2px 0 0 21px;font-size:15px}
+    .legend button[aria-pressed=false]{text-decoration:line-through}.legend button[aria-pressed=false]+b{color:#75839d}
+    #plot{height:242px;touch-action:pan-y;cursor:crosshair;position:relative}
+    #plot svg{width:100%;height:100%;overflow:visible}#plot text{font:11px Inter,Arial,sans-serif;fill:#637792}
+    #chartDate{font-weight:540;color:#344d74}.caption{border-top:1px solid var(--line);padding-top:13px;margin-top:9px}
+    .detail{margin-top:18px}.sections{display:flex;gap:clamp(12px,3vw,32px);border-bottom:1px solid var(--line);margin-bottom:20px;flex-wrap:wrap;row-gap:6px}
+    .sections button{color:var(--muted);padding:2px 0 13px;border-bottom:3px solid transparent;font-size:14px;font-weight:550}
+    .sections button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+    .twocol{display:grid;grid-template-columns:1fr 1fr;gap:28px}.twocol p{font-size:13px}
+    .twocol h3,.detail h2{margin-bottom:7px}.note{background:#f2f6fe;border-radius:10px;padding:14px 16px;font-size:13px;margin-top:16px}
+    .fact{padding-block:9px;border-bottom:1px solid #edf1f7;font-size:13px;color:var(--muted)}.fact b{color:#172743;font-weight:585}
+    .scroll{overflow:auto;margin-top:14px;padding-bottom:3px;max-height:500px}
+    table{width:100%;text-align:right;font-size:13px;border-spacing:0;white-space:nowrap}
+    td,th{padding:11px 13px;border-bottom:1px solid #e9eef6}th{background:#f4f7fc;position:sticky;top:0;color:var(--muted);font-size:12px;font-weight:560;z-index:1}
+    td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white;font-weight:580}
+    th:first-child{z-index:2;background:#f4f7fc}tr:last-child td{border:none}
+    #content .row + .row{margin-top:12px}#content .line select{max-width:100%}
+    .timeline{margin-top:14px}.timeline details{border-top:1px solid var(--line);padding-block:13px}
+    summary{font-size:14px;font-weight:580}.timeline p{margin:8px 16px 0}.spaced{margin-top:18px}
+    .exits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:8px;margin:10px 0 14px}
+    .exit{border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13px;color:#50637e}.exit b{margin-right:8px;color:#14223b}
+    .foot{font-size:12.5px;margin:16px 0 25px}.warning{color:#945416}.textbtn{color:#2159d4;font-weight:570;padding:3px 0}
+    @media(max-width:1050px){.dashboard{grid-template-columns:260px 1fr;gap:13px}.filters{padding:13px}.metrics{gap:8px}.metric small{font-size:12px}.plotcard{padding:16px}.metric b{font-size:18px}.legend b{font-size:14px}}
+    @media(max-width:890px){.dashboard{grid-template-columns:1fr}.choose{display:flex}.explorer{display:none}.explorer.open{display:flex}.filters{grid-template-columns:1fr 1fr}.filters>.row{grid-column:1/-1}#list{height:270px;flex:none}.metrics{gap:13px}.metric b{font-size:21px}.twocol{grid-template-columns:1fr;gap:24px}}
+    @media(max-width:600px){.heading{padding:19px 0 15px}.badge{font-size:12px;padding:6px 10px}.heading p{font-size:13px}.filters{grid-template-columns:1fr}.metrics,.legend{grid-template-columns:1fr 1fr}.metrics{margin:12px 0 15px;padding-top:12px}.plotcard h2{font-size:21px}.plotcard .intro{min-height:0;font-size:13px}.legend{gap:7px;margin-top:13px}.legend button{min-height:22px}.legend b{margin-top:0}.sections{display:grid;grid-template-columns:1fr 1fr;gap:5px}.sections button{padding:8px 0;font-size:13px}.detail{padding:14px}.detail h2{font-size:18px}#plot{height:204px}.fact{font-size:12.5px}.switch button{padding:6px 9px}}
+  </style>
+  <div class="heading row">
+    <div><h1>Strategy trials</h1><p>${ready.length} historical experiments · 2011–2025 · Up to 20 distinct stocks a year</p></div>
+    <span class="badge">${icon('M7 10V7a5 5 0 0 1 10 0v3M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2M12 14v3')} 2027 paper experiment frozen</span>
+  </div>
+  <div class="dashboard">
+    <button class="choose" id="choose" aria-controls="explorer" aria-expanded="false"></button>
+    <aside class="card explorer" id="explorer" aria-label="Browse strategy trials">
+      <div class="filters">
+        <div class="row"><h2>Experiments</h2><small id="count" aria-live="polite"></small></div>
+        <div class="find">${icon('M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0m-2 5.5 5 5')}
+          <input type="search" id="search" aria-label="Search by trial number or keyword" placeholder="Search trials" autocomplete="off"></div>
+        <div class="controls">
+          <select id="group" aria-label="Filter by research group">${option('','All groups')}${[...new Set(ready.map(t=>t.group))].map(g=>option(g,g)).join('')}</select>
+          <select id="sort" aria-label="Sort trials"><option value="id">Trial no.</option><option value="delta">vs. control</option><option value="cagr">CAGR</option><option value="drawdown">Drawdown</option><option value="sharpe">Sharpe</option><option value="recent">Last 5 years</option></select>
+        </div>
+      </div>
+      <div class="row listhead"><span>Trial · Group</span><span id="sortLabel"></span></div>
+      <div id="list"></div>
+    </aside>
+    <section class="card plotcard" aria-label="Selected strategy">
+      <div class="row"><div class="line" id="identity"></div>
+        <div class="arrows"><button id="prev" aria-label="Previous trial">${arrow(false)}</button><button id="next" aria-label="Next trial">${arrow(true)}</button></div>
+      </div>
+      <h2 id="title" aria-live="polite"></h2><p class="intro" id="hypothesis"></p>
+      <div id="metrics" class="metrics"></div>
+      <div class="row"><h3>Growth of $10,000</h3><div id="range" class="switch" role="group" aria-label="Chart period">
+        <button data-years="15" aria-pressed="true">15 years</button><button data-years="5" aria-pressed="false">5 years</button></div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div id="plot" role="slider" tabindex="0" aria-label="Account value by date" aria-valuemin="0" aria-describedby="chartHelp"></div>
+      <div class="row sub"><span id="chartDate"></span><span id="chartHelp">Move across the chart or use ← →</span></div>
+      <p class="caption sub" id="caption"></p>
+    </section>
+  </div>
+  <section class="card detail" aria-label="Trial analysis">
+    <div class="sections" id="sections" role="group" aria-label="Analysis view">
+      <button data-view="evidence" aria-pressed="true">Evidence &amp; risk</button>
+      <button data-view="selling" aria-pressed="false">Selling decisions</button>
+      <button data-view="yearly" aria-pressed="false">By year</button>
+      <button data-view="trades" aria-pressed="false">Trades &amp; exits</button>
+      <button data-view="journal" aria-pressed="false">Research notes (${reviews.length})</button>
+      <button id="download" style="color:var(--blue);margin-left:auto">Export results ↓</button>
+    </div>
+    <div id="content"></div>
+  </section>
+  <p class="foot">Simulated results include 0.10% per side. Orders execute at the following session’s close. Each portfolio allows up to two names per industry and 20 distinct stocks a year. Historical research carries selection bias and can’t establish future returns.</p>`;
+
+  let trial=ready[0], filtered=[], years=15, view='evidence', tradeYear=2025;
+  let lines=[], offset=0, cursor=0, left=0, width=0, x,y;
+  const visible=[true,true,true,true];
+  const colors=['#295fee','#9272ce','#0ba48b','#ef9c28'];
+  const titles=['Trial','Control','SPY','QQQ'];
+  const press=(node,on)=>node.setAttribute('aria-pressed',String(on));
+  const metric=(heading,value)=>'<div class="metric"><small>'+heading+'</small><b>'+value+'</b></div>';
+  const fact=(heading,value)=>'<div class="row fact"><span>'+heading+'</span><b>'+value+'</b></div>';
+  const plot=el('plot');
+  el('legend').innerHTML=titles.map((s,i)=>`<div><button data-line="${i}" aria-pressed="true" aria-label="Show ${s}"><i style="background:${colors[i]}"></i>${s}</button><b id="v${i}"></b></div>`).join('');
+  function inspect(i){
+    cursor=Math.max(0,Math.min(lines[0].length-1,i));
+    const when=date(dates[offset+cursor]);
+    el('chartDate').textContent=when;
+    plot.setAttribute('aria-valuenow', cursor);
+    plot.setAttribute('aria-valuetext',when+', '+lines.map((data,j)=>titles[j]+' '+cash(data[cursor])).join(', '));
+    lines.forEach((data,j)=>el('v'+j).textContent=cash(data[cursor]));
+    if(!el('cursor'))return;
+    el('cursor').setAttribute('transform','translate('+x(cursor)+' 0)');
+    lines.forEach((data,j)=>el('point'+j)?.setAttribute('cy',y(data[cursor])));
+  }
+  function draw(){
+    const w=plot.clientWidth,h=plot.clientHeight;
+    if(!w||!h||!lines.length)return;
+    const last=lines[0].length-1;
+    let top=10000;
+    lines.forEach((data,j)=>{if(visible[j])for(const n of data)top=Math.max(top,n)});
+    const granularity=10**Math.floor(Math.log10(top/4));
+    const step=Math.ceil(top/4/granularity*2)*granularity/2;
+    left=step>=250000?62:49; width=w-left-10;
+    x=i=>left+width*i/last;
+    y=v=>h-29-(h-43)*v/(step*4);
+    const compact=v=>v>=1e6?'$'+ +(v/1e6).toFixed(2)+'m':v>=1000?'$'+v/1000+'k':cash(v);
+    let svg=`<svg aria-hidden="true" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="blueTint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3168f5" stop-opacity=".15"/><stop offset="1" stop-color="#3168f5" stop-opacity=".015"/></linearGradient></defs>`;
+    for(let i=0;i<=4;i++){
+      const yy=y(i*step);
+      svg+=`<path d="M${left} ${yy}h${width}" stroke="#e4ebf4" stroke-dasharray="${i?'3 4':'none'}"/><text text-anchor="end" x="${left-8}" y="${yy+4}">${compact(i*step)}</text>`;
+    }
+    const slots=width>395?5:3;
+    for(let i=0;i<=slots;i++){
+      const ix=Math.round(i*last/slots);
+      const year=2025-years+Math.round(i*years/slots);
+      svg+=`<text x="${x(ix)}" y="${h-6}" text-anchor="${i===slots?'end':i===0?'start':'middle'}">${year}</text>`;
+    }
+    for(const j of [3,2,1,0]){
+      if(!visible[j])continue;
+      const d='M'+lines[j].map((v,i)=>x(i).toFixed(2)+','+y(v).toFixed(2)).join('L');
+      if(!j)svg+=`<path d="${d}V${y(0)}H${left}Z" fill="url(#blueTint)"/>`;
+      svg+=`<path d="${d}" stroke="${colors[j]}" fill="none" stroke-linejoin="round" stroke-width="${j?1.55:2.15}" ${j===1?'stroke-dasharray="5 3"':''}/>`;
+    }
+    svg+=`<g id="cursor"><path d="M0 10V${y(0)}" stroke="#9aadca" stroke-dasharray="3 3"/>`;
+    for(const j of [3,2,1,0])if(visible[j])svg+=`<circle id="point${j}" r="4" fill="${colors[j]}" stroke="white" stroke-width="1.6"/>`;
+    plot.innerHTML=svg+'</g></svg>';
+    inspect(cursor);
+  }
+  const hover=e=>{if(width>0)inspect(Math.round((e.clientX-plot.getBoundingClientRect().left-left)/width*(lines[0].length-1)))};
+  plot.onpointermove=plot.onpointerdown=hover;
+  plot.onpointerleave=e=>{if(e.pointerType==='mouse')inspect(lines[0].length-1)};
+  plot.onkeydown=e=>{
+    const step=e.shiftKey?21:1;
+    const i={Home:0,End:lines[0].length-1,ArrowLeft:cursor-step,ArrowRight:cursor+step,ArrowUp:cursor+step,ArrowDown:cursor-step}[e.key];
+    if(typeof i==='number'){e.preventDefault();inspect(i)}
+  };
+  el('legend').onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const j=+b.dataset.line;
+    if(visible[j]&&visible.filter(Boolean).length===1)return;
+    visible[j]=!visible[j];press(b,visible[j]);draw();
+  };
+
+  function renderPeriod(){
+    offset=years===15?0:Math.max(0,dates.findIndex(d=>d>='2021-01-01')-1);
+    lines=[trial.output.nav,control(trial).nav,spy,qqq].map(series=>series.slice(offset).map(v=>v*10000/series[offset]));
+    cursor=lines[0].length-1;
+    plot.setAttribute('aria-valuemax',cursor);
+    const annualized=lines.map(s=>(s.at(-1)/10000)**(1/years)-1);
+    const s=trial.output.summary;
+    let peak=10000,drawdown=0;
+    lines[0].forEach(v=>{peak=Math.max(peak,v);drawdown=Math.min(drawdown,v/peak-1)});
+    el('metrics').innerHTML=metric('Ending balance',cash(lines[0].at(-1)))+
+      metric('Annualized',gain(years===15?s.cagr:annualized[0]))+
+      metric('vs. control',gap(annualized[0],annualized[1]))+
+      metric('Max drawdown',gain(years===15?s.drawdown:drawdown));
+    el('caption').innerHTML='<strong>'+(years===15?'2011–2025':'2021–2025')+'</strong> · Control · '+esc(controlName(trial.control))+
+      '. The gap is in percentage points per year.'+
+      (years===5?' Original Strata returned <strong>+45.23%</strong> over these five years.':'');
+    el('range').querySelectorAll('button').forEach(b=>press(b,+b.dataset.years===years));
+    draw();
+  }
+  el('range').onclick=e=>{if(e.target.dataset.years){years=+e.target.dataset.years;renderPeriod()}};
+  const content=el('content');
+  const sortTitles={id:'15y CAGR',delta:'CAGR gap',recent:'5y return',drawdown:'Drawdown',cagr:'15y CAGR',sharpe:'Sharpe'};
+  const filteredNumber=(t,k)=>k==='delta'?delta(t):t.output.summary[k==='id'?'cagr':k];
+  function filter(){
+    const group=el('group').value, sort=el('sort').value;
+    const q=el('search').value.trim().toLowerCase();
+    filtered=ready.filter(t=>(!group||t.group===group)&&
+      ('#'+t.id+' '+t.title+' '+t.group+' '+t.hypothesis+' '+controlName(t.control)+' '+JSON.stringify(t.spec)).toLowerCase().includes(q)&&(!/^#?\d+$/.test(q)||Number(q.replace('#',''))===t.id));
+    filtered.sort((a,b)=>(sort!=='id'&&filteredNumber(b,sort)-filteredNumber(a,sort))||a.id-b.id);
+    el('count').textContent=filtered.length+' of '+trials.length;
+    el('sortLabel').textContent=sortTitles[sort];
+    el('list').innerHTML=filtered.map((t,i)=>{
+      const n=filteredNumber(t,sort),v=sort==='sharpe'?dec(n):pct(n,true,2,sort==='delta'?' pp':'%');
+      return `<button data-index="${i}" aria-pressed="false"><b>${esc(t.title)}</b><span>${v}</span><small>#${esc(t.id)} · ${esc(t.group)}</small></button>`;
+    }).join('')||'<p class="empty">No trials match. <button class="textbtn" id="reset">Clear filters</button></p>';
+    el('list').scrollTop=0;
+    selectTrial(filtered[0]||trial);
+  }
+  function selectTrial(t){
+    trial=t;
+    const i=filtered.indexOf(t);
+    el('list').querySelectorAll('button[data-index]').forEach(b=>press(b,+b.dataset.index===i));
+    el('prev').disabled=i<=0;
+    el('next').disabled=i<0||i===filtered.length-1;
+    el('choose').innerHTML='<span>Browse trials · #'+esc(t.id)+' selected</span>'+icon('m6 9 6 6 6-6');
+    const schedule={1:'Annual',2:'Semiannual',4:'Quarterly',12:'Monthly'};
+    el('identity').innerHTML='<span class="tag">Trial '+esc(t.id)+'</span><span class="sub">'+esc(t.group)+' · '+esc(schedule[t.spec.freq]||t.spec.freq)+' · '+esc(t.spec.size)+' slots</span>';
+    el('title').textContent=t.title;
+    el('hypothesis').textContent=t.hypothesis;
+    renderPeriod();
+    showView(view);
+  }
+  function scrollList(){
+    const selected=el('list').querySelector('[aria-pressed=true]');
+    if(!selected)return;
+    const bounds=el('list').getBoundingClientRect(), b=selected.getBoundingClientRect();
+    el('list').scrollTop+=b.top<bounds.top?b.top-bounds.top:Math.max(0,b.bottom-bounds.bottom);
+  }
+  function browse(open){
+    el('explorer').classList.toggle('open',open);
+    el('choose').setAttribute('aria-expanded',String(open));
+    if(open)scrollList();
+  }
+  el('choose').onclick=()=>browse(!el('explorer').classList.contains('open'));
+  el('list').onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.id==='reset'){el('search').value=el('group').value='';filter();el('search').focus();return}
+    selectTrial(filtered[+b.dataset.index]);
+    if(el('choose').offsetWidth){browse(false);el('choose').focus()}
+  };
+  const move=step=>{selectTrial(filtered[filtered.indexOf(trial)+step]);scrollList()};
+  el('prev').onclick=()=>move(-1);el('next').onclick=()=>move(1);
+  el('group').onchange=el('sort').onchange=el('search').oninput=filter;
+  el('download').onclick=()=>{
+    const file=URL.createObjectURL(new Blob([payload.csv],{type:'text/csv;charset=utf-8'}));
+    const a=document.createElement('a');
+    a.href=file;a.download='strata-100-trials.csv';a.click();
+    setTimeout(()=>URL.revokeObjectURL(file),5000);
+  };
+
+  function evidence(){
+    const s=trial.output.summary, c=control(trial).summary, t=trial;
+    const p=v=>Number.isFinite(v)&&v<.0001?'&lt;0.0001':dec(v,4);
+    const test=(v,adjusted)=>p(v)+' / '+p(adjusted);
+    const high=ready.filter(r=>r.output.summary.total>spy.at(-1)/spy[0]-1).length;
+    const highQ=ready.filter(r=>r.output.summary.total>qqq.at(-1)/qqq[0]-1).length;
+    const targets=ready.filter(r=>{
+      const m=r.output.summary;
+      return m.cagr>=.18&&m.sharpe>1&&m.drawdown>-.25&&m.wins/15>.65;
+    }).length;
+    const better=ready.filter(r=>delta(r)>0).length;
+    content.innerHTML=`<div class="twocol"><div>
+      <h3>What changed over 15 years?</h3>
+      <p>${esc(t.conclusion)}</p>
+      ${fact('Total return after fees',gain(s.total))}
+      ${fact('Control return',gain(c.total))}
+      ${fact('Calendar years beating SPY',esc(s.wins)+' / 15')}
+      ${fact('Sharpe ratio · zero cash rate',dec(s.sharpe))}
+      ${fact('2021–2025 total return',gain(s.recent))}
+      ${fact('Original Strata · 2021–2025','+45.23%')}
+      ${t.id===63?'<p class="note">Leaving NVIDIA’s slots in cash for all seven years it was chosen reduced annualized returns to <strong>'+rate(payload.omit.rankCagr)+'</strong>. The same omission left '+rate(payload.omit.equalCagr)+' for equal weights. This sensitivity check was chosen after the study.</p>':''}
+      ${payload.matched[t.id]?'<p class="note">Holding the same cash at every review and spreading the rest across the original eligible basket returned '+pct(payload.matched[t.id].sameRiskBudget)+' a year. The sale decisions changed annualized returns by '+gain(payload.matched[t.id].selectionGap,' pp')+'.</p>':''}
+      <h3 class="spaced">Strength of evidence</h3>
+      ${fact('Random portfolio percentile',dec(t.percentile,2)+' / 100')}
+      ${fact('SPY · raw / Holm-adjusted p',test(t.p,t.holm))}
+      ${fact('Control · raw / Holm-adjusted p',test(t.controlP,t.controlHolm))}
+    </div><div>
+      <h3>Trading risk &amp; cost</h3>
+      <p>Stress tests replay the full 15 years. The write-off case assigns zero value to unresolved positions at the end of each holding period.</p>
+      ${fact('Total return at 0.50% per side',gain(s.stress))}
+      ${fact('Total return with write-offs',gain(s.zero))}
+      ${fact('Unresolved holding periods',esc(s.unresolved))}
+      ${fact('Total fees at 0.10% per side',cash(s.fees,2))}
+      ${fact('Average annual trading volume / equity',rate(s.turnover))}
+      ${fact('Average invested at rebalances',rate(s.exposure))}
+      ${fact('Most stocks used in a year',esc(s.maxUsed)+' / 20')}
+      <p class="spaced">Ranking compares 10,000 random equal-slot paths matched by portfolio size, review mode and frequency. These paths omit the trial’s signal-specific exits and risk tilts.</p>
+    </div></div>
+    <p class="note">Across ${ready.length} trials, <strong>${high} beat SPY</strong>, <strong>${highQ} beat QQQ</strong> and <strong>${better} beat their controls</strong>. <strong>${targets} met all four goals</strong> of at least 18% annualized return, a Sharpe ratio above 1, less than 25% drawdown and beating SPY in over 65% of years.</p>
+    <p class="sub">Testing many ideas on the same history makes chance wins more likely. Holm-adjusted p-values account for multiple comparisons. The recent five years overlap the full sample. Stale or disputed prices can distort returns even after historical price repairs.</p>`;
+  }
+  function selling(){
+    const link=id=>'<button class="textbtn" data-jump="'+id+'">#'+id+'</button>';
+    const pairs=[[2,86],[6,87],[10,88],[39,91],[47,92]];
+    const rows=pairs.map(([i,j])=>{
+      const a=trials[i-1],b=trials[j-1],s=a.output.summary,t=b.output.summary;
+      return [link(i)+' → '+link(j),esc(a.title),gain(s.cagr),gain(t.cagr),gain(control(a).summary.cagr),
+              gain(s.drawdown),gain(t.drawdown)];
+    });
+    content.innerHTML='<h2>After selling, should we buy a replacement?</h2>'+
+      '<p>Each pair uses the same starting basket and sell rule. One portfolio leaves the slot in cash. The other fills it as the 20-name budget permits. Select a trial number to see the account.</p>'+
+      table(['Trials','Exit rule','Cash · CAGR','Refill · CAGR','No exit · CAGR','Cash · drawdown','Refill · drawdown'],rows,'Replacing sold holdings versus holding cash')+
+      '<p class="note">Reinvesting improved annualized returns in all five pairs and increased every worst drawdown. All five lagged the no-exit portfolio. Writing off uncertain prices reversed the first pair’s return advantage.</p>'+
+      '<h3 class="spaced">Did selling the right stocks matter?</h3>'+
+      '<p>For each monthly exit rule, keep the same amount invested but spread it over the original eligible holdings. This separates the effect of choosing which positions to drop from the effect of having more cash. These additional comparisons are exploratory.</p>'+
+      table(['Trial','Exit rule','Invested','Rule · CAGR','Same cash · CAGR','Difference','Rule · drawdown','Same cash · drawdown'],
+        Object.entries(payload.matched).map(([i,r])=>[link(i),esc(r.title),rate(r.actualExposure),gain(r.actual),gain(r.sameRiskBudget),gain(r.selectionGap,' pp'),gain(r.drawdown),gain(r.matchedDrawdown)]),'Exit decisions compared at equal exposure');
+  }
+  function annual(){
+    const a=control(trial).annual;
+    content.innerHTML='<h2>Calendar-year returns</h2><p>Select a year to inspect its trades. Gaps are percentage points relative to '+esc(controlName(trial.control))+'.</p>'+
+      table(['Year','Trial','Control','Gap','SPY','QQQ'],[...trial.output.annual].reverse().map(r=>{
+        const c=a.find(s=>s.year===r.year).net;
+        return ['<button class="textbtn" data-year="'+esc(r.year)+'">'+esc(r.year)+'</button>',gain(r.net),gain(c),gap(r.net,c),gain(r.spy),gain(r.qqq)];
+      }),'Returns by year');
+  }
+
+  function trades(){
+    const events=trial.output.reviews;
+    if(!events.length){content.innerHTML='<p>No trade records for this trial.</p>';return}
+    const years=[...new Set(events.map(r=>r.year))].reverse();
+    if(!years.includes(tradeYear))tradeYear=years[0];
+    content.innerHTML=`<div class="row"><h2>Trade history</h2><div class="line">
+      <select id="year" aria-label="Portfolio year">${years.map(y=>option(y,y)).join('')}</select>
+      <select id="review" aria-label="Order execution date"></select>
+    </div></div><div id="tradeDetail"></div>`;
+    const year=el('year'), review=el('review');
+    function showTrade(){
+      const i=+review.value, r=events[i];
+      const previous=new Set((events[i-1]?.picks||[]).filter(p=>p.weight>0).map(p=>p.security));
+      const status=p=>p.weight===0?'Unfilled':previous.has(p.security)?'Retained':'New';
+      const picks=r.picks.map(p=>[
+        esc(p.ticker),status(p),esc(p.sector),rate(p.weight),p.weight?gain(p.gross):'—',
+        esc(p.status)+(p.unresolved?' · <span class="warning">Unresolved</span>':'')
+      ]);
+      const exit=r.exits.map(e=>'<div class="exit"><b>'+esc(e.ticker)+'</b>'+esc(e.reason)+'</div>').join('');
+      el('tradeDetail').innerHTML=`<p>Signal ${date(r.signal)} · Trade ${date(r.entry)} · Held through ${date(r.end)}</p>
+        <div class="metrics">${metric('Opening value',cash(r.opening))}${metric('Closing value',cash(r.closing))}${metric('Net return',gain(r.net))}${metric('Names used this year',esc(r.used)+' / 20')}</div>
+        <p class="sub">Fees ${cash(r.fees,2)} · Cash after trading ${cash(r.cash,2)} · Volume / opening value ${rate(r.turnover)}</p>
+        <h3 class="spaced">Exits at this review (${r.exits.length})</h3>
+        ${exit?'<div class="exits">'+exit+'</div>':'<p class="sub">No exits recorded at this review.</p>'}
+        <h3 class="spaced">Portfolio after trading</h3>
+        ${picks.length?table(['Ticker','Position','Industry','Weight','Gross return','Valuation'],picks,'Post-trade holdings'):'<p>No stocks selected. Funds stayed in cash.</p>'}
+        <p class="sub spaced">New and retained positions compare security IDs with the previous review. Weights are set after trading costs. Gross returns cover the selected holding period before costs.</p>`;
+    }
+    function showYear(){
+      tradeYear=+year.value;
+      const items=events.map((r,i)=>({r,i})).filter(({r})=>r.year===tradeYear);
+      review.innerHTML=items.map(({r,i})=>option(i,date(r.entry)+' · '+r.exits.length+' exit'+(r.exits.length===1?'':'s'))).join('');
+      review.value=items.at(-1).i;
+      showTrade();
+    }
+    year.value=tradeYear;year.onchange=showYear;review.onchange=showTrade;
+    showYear();
+  }
+  function journal(){
+    content.innerHTML='<h2>Research notes</h2><p>Findings after each group of ten experiments.</p><div class="timeline">'+
+      reviews.map((r,i)=>'<details'+(i===0?' open':'')+'><summary>Trials '+esc(r.through-9)+'–'+esc(r.through)+'</summary><p>'+esc(r.note)+'</p></details>').join('')+'</div>';
+  }
+  function showView(next){
+    view=next;
+    el('sections').querySelectorAll('button').forEach(b=>press(b,b.dataset.view===view));
+    ({yearly:annual,trades,journal,evidence,selling})[view]();
+  }
+  el('sections').onclick=e=>{if(e.target.dataset.view)showView(e.target.dataset.view)};
+  content.onclick=e=>{
+    if(e.target.dataset.year){tradeYear=+e.target.dataset.year;showView('trades');el('year').focus()}
+    if(e.target.dataset.jump){
+      const id=Number(e.target.dataset.jump);
+      el('group').value=el('search').value='';
+      el('sort').value='id';view='evidence';filter();selectTrial(trials[id-1]);
+      browse(false);scrollList();el('title').scrollIntoView({block:'center'});
+    }
+  };
+  filter();
+  new ResizeObserver(draw).observe(plot);
+};

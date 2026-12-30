@@ -1,0 +1,18 @@
+{
+  "checked_cagrs": 1400,
+  "first": 163,
+  "lock": "aa1d8fef98bd8cd1b32ce75f911d0bcc87ed200e9850fe6c76eddd11ae2db810",
+  "max_abs_error": 1.0436096431476471e-14,
+  "max_names": 19,
+  "mixed_settlements": 55,
+  "omission_reviews": 16146,
+  "ranks": 200,
+  "redistribution_reviews": 16142,
+  "reviews": 36000,
+  "spy_cagr": 0.13947388015261408,
+  "summary_sha256": "a0029384aeb537041ac57905637906bcdd0e455eb280cfbbaacbe017c09a1113",
+  "trials": 200,
+  "unfilled": 10,
+  "unresolved": 20,
+  "worst_gap_first": 0.012143246812731379
+}

@@ -1,0 +1,69 @@
+{
+  "study": "schedule-01",
+  "as_of": "2026-12-27",
+  "start": "2010-12",
+  "last_signal": "2025-11",
+  "last_mark": "2025-12-31",
+  "windows": {
+    "2011-15": [
+      2011,
+      2015
+    ],
+    "2016-20": [
+      2016,
+      2020
+    ],
+    "2021-25": [
+      2021,
+      2025
+    ],
+    "2011-25": [
+      2011,
+      2025
+    ]
+  },
+  "capital": 10000,
+  "bps": 10,
+  "stress_bps": 50,
+  "position_limit": 12,
+  "industry_limit": 2,
+  "distinct_limit": 20,
+  "rules": {
+    "momentum_skip": "Trailing 252 sessions excluding most recent 21",
+    "sales_growth": "Confirmed year-over-year quarterly revenue growth",
+    "low_vol": "Lowest daily volatility over 126 sessions",
+    "book_value": "Book value / historical public float",
+    "roa": "Net income over assets",
+    "trend_regime": "Momentum above SPY 200-session average, low volatility otherwise",
+    "value_momentum": "Equal percentile ranks of value and momentum",
+    "growth_momentum": "Equal percentile ranks of sales growth and momentum",
+    "dual": "Skip-month momentum, positive trailing full-year returns required for selected slots"
+  },
+  "modes": {
+    "rotate": [
+      1,
+      2,
+      4,
+      12
+    ],
+    "immediate": [
+      12
+    ],
+    "buffer": [
+      12
+    ],
+    "reset": [
+      12
+    ],
+    "exit": [
+      12
+    ]
+  },
+  "primary": "Net returns in 2021-25 compared with the same rule at annual frequency. Compare full 2011-25 and each five year block. No held out confirmation.",
+  "checks": "Compare 63 changes to annual rules with one-sided paired annual sign flips on 2011-25 and Holm correction. Report costs, turnover, daily risk, annual count, sensitivity to unavailable exits and paired annual return differences.",
+  "rebalance": "Same historical membership, dated industry, latest confirmed filings at least two days old, neutral ranks for missing fields. Rank on penultimate month session. Fill at the next close. Keep at most 12 equal 1/12 slots, missing or filtered slots in cash. Net carried securities. Charge both buys and sells.",
+  "eligibility": "One issuer per review. Count each distinct security and ticker toward annual budget on the target list, including unfilled buys. Reset with December orders for the ensuing year. Ignore involuntary successor receipts until deliberately selected. No mandatory year-end liquidation.",
+  "pacing": "At review j from zero allow 12 + floor(8*j/(freq-1)) names, immediate allows all 20. Buffer keeps eligible prior holdings among top 24 first. Reset just reweights original eligible annual names. Exit gates the same annual names on current price above their own 200-session average at every review. Re-entry allowed.",
+  "settlements": "Use audited adjusted closes, documented cash/stock settlements, flat proxy for missing terminal quotes plus full loss stress, bank write-off convention. No interest, taxes, liquidity or market impact.",
+  "seal": "492028de37c7ed401199e13256672f23d140ee06853f924d8087b864e4c71564"
+}

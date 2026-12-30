@@ -1,0 +1,50 @@
+{
+  "EWJ": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWJ?period1=1072915200&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+    "received": "2026-12-29T15:05:54.529767+00:00",
+    "bytes": 602111,
+    "sha256": "a6a6c1d6681f436ed0dbde15aabf38a02b071fd442b1ad4d219d3e56f6b7820b"
+  },
+  "EWG": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWG?period1=1072915200&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+    "received": "2026-12-29T15:05:54.566312+00:00",
+    "bytes": 608574,
+    "sha256": "a20d7260314ae0a8056af8a85f4a338e55209f014037ab3f0c8df3ce7dc17ab5"
+  },
+  "EWU": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWU?period1=1072915200&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+    "received": "2026-12-29T15:05:54.552696+00:00",
+    "bytes": 603148,
+    "sha256": "985f23700226c91cadf5296431853ada77c3dc73649e40e3e772fe417497d9db"
+  },
+  "EWC": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWC?period1=1072915200&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+    "received": "2026-12-29T15:05:54.829445+00:00",
+    "bytes": 606399,
+    "sha256": "86865c7817494db0134d2549bd5316cd764ec5901f975a532366956f8d6c6f2e"
+  },
+  "EWZ": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWZ?period1=1072915200&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+    "received": "2026-12-29T15:05:55.106475+00:00",
+    "bytes": 606058,
+    "sha256": "5eb009c2599a5910153b437cf63c3e26599f6bc942f50a0b8bf9048071cc7a11"
+  },
+  "SPY": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1072915200&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+    "received": "2026-12-29T15:05:55.089198+00:00",
+    "bytes": 614814,
+    "sha256": "42d2b056812f297e89496935eb632131b90ce647cbae3f08b7604f5f9975fff5"
+  },
+  "VIX": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+    "received": "2026-12-29T15:05:55.497066+00:00",
+    "bytes": 476389,
+    "sha256": "2dfe605e2de0dcf87bd09c8e5dcb418b1a4e4d64b906b58c31de2f4e204661a3"
+  },
+  "VIX3M": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv",
+    "received": "2026-12-29T15:05:55.700687+00:00",
+    "bytes": 221620,
+    "sha256": "51942d539a009b290378309b074e7bb654d5b4e57d9728ba46303dd765ff280d"
+  }
+}

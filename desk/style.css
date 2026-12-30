@@ -1,0 +1,28 @@
+:host{display:block;font:14px/1.5 Inter,Arial,sans-serif;color:#162743;font-variant-numeric:tabular-nums;--soft:#f4f7fc;--line:#e2e8f1;--blue:#235bde}
+*{box-sizing:border-box;min-width:0}h1,h2,h3,b,strong,button{font-weight:620;letter-spacing:-.025em}h1,h2,h3,p{margin:0}
+h1{font-size:30px;letter-spacing:-.05em}h2{font-size:19px;display:flex;align-items:center}h3{font-size:15px;margin-top:18px}small,span,p{color:#546882;font-size:12.5px}p{line-height:1.65;margin:7px 0;overflow-wrap:anywhere}
+button,select{cursor:pointer;background:white;color:inherit;border:1px solid var(--line);font:inherit;font-weight:540;border-radius:9px;padding:9px 15px}
+button:hover,button[aria-pressed=true],tr:has(button[aria-pressed=true]) td{background:#ebf2ff;color:var(--blue)}
+article{padding:13px 0;border-bottom:1px solid var(--line)}article a{display:block;font-weight:550;color:#223d60;margin-top:5px}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.top,.tabs,.strip,.facts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top{justify-content:space-between;margin:23px 0 14px}.top button{margin-right:6px;font-size:13px}.tabs{margin:18px 0 14px;gap:2px}.tabs button{background:transparent;border-color:transparent;font-size:13px;padding:8px 14px;color:#4d5f78}
+.tabs button[aria-pressed=true]{background:white;box-shadow:0 2px 4px #1732540a;color:var(--blue);border-color:#dce5f4}
+section,.strip{border-radius:16px;background:white;border:1px solid var(--line);padding:21px;box-shadow:0 3px 7px #163b6d04}section{margin-bottom:17px;overflow:hidden}
+.strip{padding:17px 0;gap:0}.strip>div{flex:1 0 auto;padding:1px 18px;border-left:1px solid var(--line)}.strip>div:first-child{border:none}
+.strip b{font-size:12px;margin-left:6px}.strip strong{font-size:18px}.green{color:#00765c}.red{color:#b83e4c}
+.split{display:grid;grid-template-columns:1.02fr 1fr;gap:16px;align-items:start}.facts{padding:14px;background:var(--soft);border-radius:10px;margin-top:12px}
+.fact{flex:1}.fact strong{display:block;font-size:17px}.fact span{font-size:12px}
+.scroll{max-height:490px;overflow:auto;margin-top:14px}table{border-spacing:0;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:11px 8px;text-align:left}th{background:var(--soft);position:sticky;top:0;color:#51637d;font-weight:560;z-index:1;font-size:12px}
+td:last-child,th:last-child{text-align:right}td button{padding:1px;background:transparent;border:none;display:flex;align-items:center;text-align:left}
+i,.pill{font-style:normal;color:var(--blue);background:#eaf1ff;padding:4px 7px;font-size:12px;border-radius:6px;display:inline-block;margin-right:8px}
+.pill{margin-top:5px}.warning{color:#975100;background:#fff7e5;padding:9px 14px;margin:9px 0;border-radius:10px;font-size:13px}summary{cursor:pointer}
+svg{display:block;width:100%;margin-top:15px}svg text{fill:#52617b;font:10px Inter,Arial}
+@media(max-width:1060px){.strip>div{flex:1 1 30%;margin:5px 0}.split{grid-template-columns:1fr}section{padding:16px}.split{gap:0}}
+@media(max-width:650px){.strip>div{flex:1 1 47%;padding:1px 12px}.strip{padding:8px 0}.top{margin:14px 0}h1{font-size:25px}.fact{flex-basis:40%}.tabs button{padding:8px}.strip strong{font-size:16px}td,th{font-size:12px;padding:9px 6px}td:first-child{min-width:119px}.strip small{font-size:11px}}
+
+.scroll:has([data-book]){max-height:none}.scroll:has([data-book]) td{padding-block:7px}
+.filters{display:flex;align-items:end;gap:12px;margin:12px 0 20px;flex-wrap:wrap}.filters label{display:grid;gap:4px;color:#415675;font-size:13px}.filters select{min-width:130px;max-width:100%;height:40px;color:#17263c}.filters button{height:40px}
+.reading{max-height:1070px;overflow:auto;padding-right:10px}.reading article{overflow-wrap:anywhere}.linked{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:8px 0}.linked button{border:0;background:#eff4ff;color:#2450a9;font-size:12px;padding:3px 7px;border-radius:5px}.linked button[aria-pressed=true]{background:#2457cd;color:white}
+.scroll:has([data-symbol]){max-height:265px}.scroll button[data-symbol]{color:#194fb8}
+@media(max-width:1060px){.reading{max-height:450px}}@media(max-width:650px){.filters{gap:6px}.filters label{flex:1}.filters select{min-width:0;padding-inline:4px}.filters button{font-size:12px;padding-inline:9px}.filters+.split td:first-child{min-width:68px}}

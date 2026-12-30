@@ -1,0 +1,39 @@
+{
+  "checksSha256": "d0833738925f0e90da9eaf131cc45e31ce2151d4922f48edcfb4e92b49c5b893",
+  "currency": "USD",
+  "excludedEemDividend": {
+    "amount": 0.013444,
+    "date": 1072881000,
+    "key": "1073053800"
+  },
+  "first": "2004-01-02",
+  "last": "2025-12-31",
+  "phase6DailySha256": "e005fc2686d2141e4ac9d24d0c17f959f0560cbe42c2c93dae61864348f8101d",
+  "pricesSha256": "38c7dff48309cefa763f8df3067394eff2f690e7b8ecba086f1a6cf7d0ee9af8",
+  "retrievedUtc": "2026-12-29T06:56:41Z",
+  "sessions": 5535,
+  "sessionsSha256": "63bed4ce5e54c34c162b042eeec2859c414b4689f816e36f2bc72108c98b08b0",
+  "source": {
+    "EEM": {
+      "dividends": 44,
+      "maxErrorBp": 0.01007238,
+      "pairedReturns": 5534,
+      "sha256": "9a01f0d542e5e8f1f1111047e74c4c838c32270babb37eef660a68183398a1e6",
+      "splits": {
+        "2005-06-09": 3.0,
+        "2008-07-24": 3.0
+      },
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EEM?period1=1072915200&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true"
+    },
+    "EFA": {
+      "dividends": 41,
+      "maxErrorBp": 0.00808166,
+      "pairedReturns": 5534,
+      "sha256": "af1dd21c4eb0b3b5603b932d47d1fd1afab414674a50677555000855f3d39e29",
+      "splits": {
+        "2005-06-09": 3.0
+      },
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EFA?period1=1072915200&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true"
+    }
+  }
+}

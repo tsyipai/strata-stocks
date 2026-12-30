@@ -1,0 +1,33 @@
+{
+  "market": "e005fc2686d2141e4ac9d24d0c17f959f0560cbe42c2c93dae61864348f8101d",
+  "output": {
+    "daily": {
+      "first": "1960-01-04",
+      "last": "2025-12-31",
+      "rows": 16610,
+      "sha256": "b9a4c9c3391fbc893d573ef2f94454a0d86b2bfcc2c86647b0293b35a350f7e0"
+    },
+    "monthly": {
+      "first": "1960-01",
+      "last": "2025-12",
+      "rows": 792,
+      "sha256": "a196db0e99fd54a47375e26a140da3da978ed38379f64b64f2e095fa913fd5be"
+    }
+  },
+  "parser": "591630f041bd2c04c4cf2bb4319c52d97c7f00b35f6070be4af935074d4102ef",
+  "source": {
+    "daily": {
+      "member": "12_Industry_Portfolios_Daily.csv",
+      "received": "2026-12-29T06:32:23Z",
+      "sha256": "0c26ec29d943a559afe70205947e7053ab5d97687c808dea7da5fb0958c76d08",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/12_Industry_Portfolios_daily_CSV.zip"
+    },
+    "monthly": {
+      "member": "12_Industry_Portfolios.csv",
+      "received": "2026-12-29T06:32:54Z",
+      "sha256": "3b8d703f4835e549c044dc94e404d1270fcfb712a6cbffef95bd5ae3ca2e2e7c",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/12_Industry_Portfolios_CSV.zip"
+    }
+  },
+  "vintage": "202610"
+}

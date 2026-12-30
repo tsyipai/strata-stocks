@@ -1,0 +1,14 @@
+{
+  "data/J-control.csv": "6b17db370074c0ccd49a3eae0c622031a315685706552c4da086800a5727ddfa",
+  "data/daily.csv": "e005fc2686d2141e4ac9d24d0c17f959f0560cbe42c2c93dae61864348f8101d",
+  "data/history-control.csv": "a260fdafd8b4ab6cdefcf638e82e669f8d7da78211f7c8a083b5e2a195f6d6c2",
+  "data/market.json": "c11f809a3995fd9b1d1220d55b17a48ab4af806746c67c377752eacd6dfb59ea",
+  "data/reference.csv": "689b23a3b785a68282ed11f4c2f3d9398a203eea79c3b3dd6241f6442905dc89",
+  "data/reference.json": "0247b4d029d1f55fc0c40aba3e2d6ae15c51a26cdefbffed45c5dab89e827e99",
+  "data/spy-control.csv": "6f57182ff2f8eb0558cd8129f3078c6c86442fdd3b1365eb6ceb80ee9a34512f",
+  "data/spy.csv": "44412021bb1bc4468dfdee5a1cfc7b8b618fec392381e88ab2b44ecba5731c84",
+  "data/targets.csv": "fc98b6d0f35efc8edcf9902bcb74d722b6b813260ba3ce5985bd1154dfa9c471",
+  "data/us-control.csv": "2aa51b2ddcd46cfc257fb40193eba39ba94a583412932ef152396461b1de6b09",
+  "DESIGN.md": "af7c97c66ba9de7df78b3dec8aa4b2cee9c2c807c90a433e1b07b87ecf2df98f",
+  "international/prices.csv": "38c7dff48309cefa763f8df3067394eff2f690e7b8ecba086f1a6cf7d0ee9af8"
+}

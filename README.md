@@ -1,0 +1,39 @@
+# Strata Stocks
+
+Strata is a research project for testing stock selection, portfolio construction and selling rules against market benchmarks. This repository contains the research code, tests, methodology, historical simulations and interactive reports through Phase 8. It places no trades.
+
+**Start with the dashboards.** Download the [repository ZIP](https://github.com/tsyipai/strata-stocks/archive/refs/heads/main.zip), extract it and open `index.html` in a modern browser. The ten reports run locally. No sign-in, Python installation or network connection is needed to view them.
+
+## Latest results
+
+[Phase 8 findings](phase8/README.md) · [Decision protocol](phase8/DESIGN.md) · [200 experiments](phase8/Trials.csv) · [Finalists](phase8/results/assessment.csv)
+
+Phase 8 compared 170 policies and 30 transfer tests across five country ETFs. None of the eight finalists cleared the full criteria after accounting for costs and multiple comparisons. The historical stock basket used a January entry so annual purchases stayed within the 20-name limit. See the [stock replay](phase8/stocks/README.md) and [model assessment](phase8/ml/README.md).
+
+| Study | Interactive report | Data |
+| --- | --- | --- |
+| [8 · Recovery and position sizing](phase8/README.md) | [Open after download](phase8/Results.html) | [200 experiments](phase8/Trials.csv) |
+| [7 · Selling frequency](phase7/README.md) | [Open after download](phase7/Results.html) | [78 configurations across markets](phase7/Trials.csv) |
+| [6 · Market regimes and probability calibration](phase6/README.md) | [Open after download](phase6/Results.html) | [300 trials](phase6/Trials.csv) |
+| [5 · Additional signals and portfolio tests](phase5/REPORT.md) | [Open after download](Phase5.html) | [250 trials](phase5/summary.csv) |
+| [4 · Selling and buying back](phase4/REPORT.md) | [Open after download](Phase4.html) | [200 trials](phase4/summary.csv) |
+| [3 · Portfolio design](phase3/REPORT.md) | [Open after download](Phase3.html) | [150 trials](phase3/summary.csv) |
+| [2 · Selling and data quality](phase2/REPORT.md) | [Open after download](Phase2.html) | [100 trials](phase2/summary.csv) |
+
+Additional studies include [trading frequency](Trading-frequency.html), [alternative data](alternatives/Results.html), [forecasting downside risk](regime/Results.html) and the [original model lab](lab/REPORT.md). GitHub displays HTML as source or a download. The index opens the interactive versions locally.
+
+## Code and reproducibility
+
+The published comparison tables and reports can be checked without external data. From the extracted directory run the following with Python 3.12.
+
+```sh
+python -B verify_release.py
+```
+
+The check verifies file hashes, Python syntax, local dashboard links and the Phase 8 experiment counts. It does not retrain models.
+
+The [original project guide](PROJECT.md) and individual phase notes describe the full research workspace. Some links and commands in those notes depend on local inputs or generated snapshots. This public copy intentionally omits raw vendor archives, news and social captures, logos, local model caches, account snapshots, mandates, ledgers and scheduling state. The original combined Strata dashboard embeds those assets and is omitted. The public starting page is the root `index.html`. The `web/` directory contains source for the original application.
+
+Full training and simulation require the corresponding data archives and phase-specific dependencies. For example, [Phase 8](phase8/README.md) uses the exact source vintages described by the [input manifest](phase8/inputs.json) and [stock provenance](phase8/stocks/provenance.json). A fresh download of market history may contain later revisions. The repository does not activate any paper account or scheduled task.
+
+Historical results reflect previously studied data, model choices and simulated execution. They do not demonstrate future returns. See [source notes](SOURCES.md) and the [Inter font license](web/OFL.txt).

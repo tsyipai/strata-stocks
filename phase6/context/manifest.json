@@ -1,0 +1,75 @@
+{
+  "panel": {
+    "sha256": "641c54d1de437dad913dd0727bad1afb966be3dd30ac7ff4c33b564ac38328bc",
+    "rows": 18783,
+    "series": {
+      "DGS10": {
+        "first": "1962-01-02",
+        "last": "2025-12-31",
+        "valid": 15984,
+        "maxGapDays": 5,
+        "minimum": 0.52,
+        "maximum": 15.84
+      },
+      "DTB3": {
+        "first": "1954-01-04",
+        "last": "2025-12-31",
+        "valid": 17990,
+        "maxGapDays": 5,
+        "minimum": -0.05,
+        "maximum": 17.14
+      },
+      "DGS3MO": {
+        "first": "1981-09-01",
+        "last": "2025-12-31",
+        "valid": 11082,
+        "maxGapDays": 5,
+        "minimum": 0.0,
+        "maximum": 17.01
+      },
+      "DBAA": {
+        "first": "1986-01-02",
+        "last": "2025-12-31",
+        "valid": 10036,
+        "maxGapDays": 5,
+        "minimum": 3.11,
+        "maximum": 12.04
+      },
+      "DAAA": {
+        "first": "1983-01-03",
+        "last": "2025-12-31",
+        "valid": 10795,
+        "maxGapDays": 5,
+        "minimum": 2.01,
+        "maximum": 13.76
+      },
+      "VIX": {
+        "first": "1990-01-02",
+        "last": "2025-12-31",
+        "valid": 9091,
+        "maxGapDays": 7,
+        "minimum": 9.14,
+        "maximum": 82.69
+      }
+    },
+    "pairs": {
+      "DGS10-DTB3": {
+        "first": "1962-01-02",
+        "last": "2025-12-31",
+        "valid": 15984
+      },
+      "DGS10-DGS3MO": {
+        "first": "1981-09-01",
+        "last": "2025-12-31",
+        "valid": 11082
+      },
+      "DBAA-DAAA": {
+        "first": "1986-01-02",
+        "last": "2025-12-31",
+        "valid": 10036
+      }
+    }
+  },
+  "sources": "0126d59c99fbc86b699ff65482974873375b862e5661ebe20be7c9dc4ca0293a",
+  "builder": "ab0ec4d4b1cded5727b04af51d93359920ff8ef53776f33e02629687dbf60c76"
+}

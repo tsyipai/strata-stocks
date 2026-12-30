@@ -1,0 +1,22 @@
+{
+  "accounts": 115,
+  "controls": 15,
+  "daily_balances": 433895,
+  "fallback_folds": 3,
+  "features": 54,
+  "fitted_folds": 297,
+  "forecast_pairs": 1696871,
+  "input_rows": 93538,
+  "max_distinct": 20,
+  "max_dollar_error": 4.6711647883057594e-09,
+  "paired_tests": 200,
+  "picks": 122146,
+  "reviews": 13290,
+  "scores": 1761800,
+  "seal_2027": "492028de37c7ed401199e13256672f23d140ee06853f924d8087b864e4c71564",
+  "signal_months": 192,
+  "trials": 100,
+  "unfilled": 1,
+  "unresolved": 90,
+  "verified_labels": 363563
+}

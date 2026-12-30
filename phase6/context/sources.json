@@ -1,0 +1,50 @@
+{
+  "DGS10": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+    "effectiveUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+    "received": "2026-12-29T06:31:12.555984+00:00",
+    "modified": "Mon, 28 Dec 2026 21:16:55 GMT",
+    "bytes": 269867,
+    "sha256": "38e550c57ee89f16ef0efa8971654007edec4c848b34b67713b720c062f0e2ed"
+  },
+  "DTB3": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3",
+    "effectiveUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3",
+    "received": "2026-12-29T06:31:12.839991+00:00",
+    "modified": "Mon, 28 Dec 2026 21:16:52 GMT",
+    "bytes": 302153,
+    "sha256": "43ef5f31b4353bda141287a9259c9487cb1a448c8ea919b7418084b6d9692c56"
+  },
+  "DGS3MO": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO",
+    "effectiveUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO",
+    "received": "2026-12-29T06:31:13.108363+00:00",
+    "modified": "Mon, 28 Dec 2026 21:16:47 GMT",
+    "bytes": 187591,
+    "sha256": "fb600c9a71c878dfb03402ba3edc52629b13b3e4fb5c04cf263d6300ef5b895b"
+  },
+  "DBAA": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DBAA",
+    "effectiveUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DBAA",
+    "received": "2026-12-29T06:31:13.428005+00:00",
+    "modified": "Thu, 24 Dec 2026 16:31:29 GMT",
+    "bytes": 170507,
+    "sha256": "d1224a7f122fbb51db860fa69a7eca59fc2728678564003a0d59db1e7710914b"
+  },
+  "DAAA": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DAAA",
+    "effectiveUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DAAA",
+    "received": "2026-12-29T06:31:13.804015+00:00",
+    "modified": "Thu, 24 Dec 2026 16:31:29 GMT",
+    "bytes": 182734,
+    "sha256": "04001fe2ed7db1d15f14588061dee406795664345c3063bfe69ef3e6488ca837"
+  },
+  "VIX": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+    "effectiveUrl": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+    "received": "2026-12-29T06:31:14.484033+00:00",
+    "modified": "Tue, 29 Dec 2026 02:11:04 GMT",
+    "bytes": 476389,
+    "sha256": "2dfe605e2de0dcf87bd09c8e5dcb418b1a4e4d64b906b58c31de2f4e204661a3"
+  }
+}

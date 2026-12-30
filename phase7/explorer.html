@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><title>Strata · Selling and recovery | Phase 7</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#173341;font:15px/1.52 system-ui,sans-serif;--ink:#123441;--muted:#4b6570;--rule:#d7e0dc;--green:#076e5b}
+header{background:var(--ink);color:white;padding:21px 0 40px;border-top:5px solid #62ccad}
+.wrap{width:min(1130px,92%);margin:auto}.line,nav,.top,.tools,.key{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding-bottom:18px;border-bottom:1px solid #ffffff38;color:#bbded9}.brand{font:bold 26px Georgia,serif;color:white;display:flex;align-items:center;gap:10px}.brand svg{width:30px}
+.eyebrow,label,nav,.tag{font-weight:700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}.eyebrow{color:var(--green)}h1,h2,h3{margin:0;font-family:Georgia,serif;font-weight:normal;line-height:1.14}
+h1{font-size:clamp(34px,4.3vw,55px);margin:24px 0 10px;letter-spacing:-.035em}h2{font-size:clamp(24px,3vw,31px);margin:4px 0}h3{font-size:23px}p{margin:7px 0 0}header p{color:#e2eeef;max-width:800px;font-size:16px}
+section,.panel{border:1px solid #dbe2df;border-radius:14px;background:white;padding:24px;margin:18px 0}main>section:first-child{margin-top:-18px}
+.tools{display:grid;grid-template-columns:1.25fr .7fr 1fr 1.15fr;align-items:end}label{color:var(--muted)}
+select,button{font:600 14px system-ui,sans-serif;padding:10px 12px;border:1px solid #c2d1cf;border-radius:7px;background:white;color:var(--ink);cursor:pointer;max-width:100%;min-width:0}
+select{display:block;width:100%;margin-top:6px}button:hover,select:hover{border-color:var(--green);color:var(--green)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}:focus-visible{outline:3px solid #c3830b;outline-offset:2px}
+.hint,.fine,figcaption{font-size:13px;color:var(--muted)}.hint{margin:14px 0 22px;max-width:950px}.top{margin:10px 0 16px}.tabs{display:flex;gap:6px}
+figure{margin:0}#chart{width:100%;display:block;touch-action:pan-y;cursor:crosshair}#chart text{font:12px system-ui,sans-serif;fill:#526977}
+.key{justify-content:flex-start;gap:10px 24px;margin:9px 0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px}
+.strip{display:flex;align-items:center;gap:15px;padding:10px 0 6px}input[type=range]{min-width:50px;accent-color:var(--green);flex:1}
+output{font-weight:650;font-size:13px;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;margin:14px 0;scrollbar-width:thin}
+table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:12px 10px;text-align:right;border-bottom:1px solid var(--rule)}th{font-size:12px;font-weight:600;background:#f3f6f6;color:var(--muted)}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white;font-weight:600}th:first-child{background:#f3f6f6}tr:last-child td{border-bottom:0}
+.callout{border-left:3px solid #128069;background:#edf7f1;padding:13px 16px;border-radius:0 8px 8px 0;margin:15px 0 0;font-size:14px}
+details{border-top:1px solid var(--rule);padding:13px 0 3px;margin-top:16px}summary{cursor:pointer;font-weight:650;color:var(--green)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{margin:0;border-top:4px solid var(--green)}.panel:last-child{border-top-color:#c57c29}
+.panel p{font-size:14px}.panel h3{margin:6px 0 9px}
+footer{padding:0 0 30px;font-size:13px;color:var(--muted)}
+@media(max-width:750px){.tools{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}section,.panel{padding:16px}.key{font-size:12px;gap:8px 15px}td,th{padding:10px 8px}header p{font-size:14px}nav{font-size:10px}select{font-size:13px;padding:9px 4px}.brand{font-size:22px} .wrap{width:94%}.tabs button{font-size:13px}table{font-size:13px}}
+@media(max-width:410px){.tools{gap:9px}.key{display:grid;grid-template-columns:1fr 1fr;gap:5px}section,.panel{padding:12px}nav{gap:6px}.tag{font-size:9px}select{font-size:12px}.brand svg{width:22px}}
+</style>
+</head><body>
+<header><div class="wrap">
+<nav><div class="brand"><svg viewBox="0 0 30 28" aria-hidden="true"><path d="M1 24L15 16 29 24M1 16L15 8 29 16M1 8L15 1 29 8" fill="none" stroke="#76d4b8" stroke-width="2.7"/></svg>Strata</div><span class="tag">Research &nbsp; / &nbsp; Phase 07</span></nav>
+<h1>How often should we sell?</h1>
+<p>Monthly decisions earned more than daily decisions in all 24 matched US tests from 2011 to 2025. Selling sooner softened some losses, but buying back too late cost more. All ten 2027 paper portfolios remain frozen.</p>
+</div></header>
+<main class="wrap">
+<section>
+<div class="tools">
+<label>Market or portfolio<select id="book">
+<option value="us">US market</option><option value="J">Historical J</option><option value="spy">SPY</option><option value="EFA">EFA · Developed</option><option value="EEM">EEM · Emerging</option><option value="history">US · 1980–2025</option></select></label>
+<label>Trial<select id="trial"><option>139</option><option>140</option></select></label>
+<label>Selling<select id="sale"><option value="direct">Direct</option><option value="partial">Partial</option><option value="staged">Staged</option></select></label>
+<label>Recovery<select id="reset"><option value="original">Original</option><option value="short">Short trend</option><option value="fast">Fast rebound</option><option value="split">Split return</option><option value="model">ML filter</option></select></label>
+</div>
+<div class="hint" id="explain"></div>
+<div class="top"><div><div class="eyebrow" id="window"></div><h2 id="headline">Growth of $10,000</h2></div>
+<div class="tabs"><button id="wealth" aria-pressed="true">Growth</button><button id="loss" aria-pressed="false">Drawdown</button></div></div>
+<figure><div id="key" class="key"></div><svg role="img" aria-label="Performance by decision frequency" id="chart"></svg>
+<div class="strip"><output id="date" for="month"></output><input type="range" aria-label="Read values for month" min="0" id="month"></div><figcaption id="caption"></figcaption></figure>
+<div class="scroll" id="table"></div>
+<div class="fine">Growth is compound annual return after costs. Drawdown measures the worst daily loss from a prior peak. Turnover counts the dollars traded each year per dollar invested. A missed rally is a month with at least 5% underlying growth and average equity exposure of 75% or less.</div>
+<div aria-live="polite" id="interpret" class="callout"></div>
+<details><summary>Costs, delayed execution and drift</summary><div class="scroll" id="cost"></div>
+<p class="fine">Annual returns under separate assumptions. Standard fees are 0.10% per dollar of equity bought or sold, including drift corrections. The delay adds one trading day. “Changes only” skips rebalancing when the target is unchanged. Fees in dollars reflect the entire period on the initial $10,000.</p></details>
+<details id="last"><summary>Last five calendar years · 2021–2025</summary><div class="scroll" id="five"></div><p class="fine">Each comparison starts afresh with $10,000 and the prevailing target. This period is also included in the longer test.</p></details>
+</section>
+<div class="two">
+<div class="panel"><div class="eyebrow">Rapid rebound &nbsp; / &nbsp; 2020</div><h3>Back in after 12 sessions</h3>
+<p>Daily 139 with fast re-entry returned to full equity 35 sessions sooner after the March low. Its 2020 gain rose from 21.19% to 33.59%. Even then, it captured just 6.72% in the first 21 sessions of a 25.13% market rebound.</p></div>
+<div class="panel"><div class="eyebrow">Repeated declines &nbsp; / &nbsp; 2022</div><h3>Buying back too early</h3>
+<p>The same change deepened daily 139’s 2022 loss from 16.27% to 29.05%. The monthly original lost 7.85%. Short rebounds during the selloff were poor signals that the decline had ended.</p></div></div>
+<section>
+<div class="top"><div><div class="eyebrow">US history only &nbsp; / &nbsp; Illustrative events</div><h2>What happened at the low?</h2></div>
+<label>Window<select id="crisis"><option>1987</option><option>2000–02</option><option>2007–09</option><option>2020</option><option selected>2022</option></select></label></div>
+<p id="eventIntro"></p><div class="scroll" id="event"></div>
+<p class="fine">Uses the selected trial, selling and recovery settings on the US market. The trough is the low point of the largest drawdown in each window, identified afterward. Return and average equity cover the next 21 sessions. Days to full counts sessions below a full target until the first return to 100%. A strategy may reduce exposure again.</p>
+</section>
+<section>
+<div class="eyebrow">How to read the evidence</div>
+<h2>Keep the monthly rules as benchmarks</h2>
+<p>Both daily finalists passed the 2000–2010 screen. In 2011–2025, neither met the growth and protection requirements on the US market and historical portfolio J. Neither did any of the other modifications. These are simulations using historical data. Trials 139 and 140 were identified from prior results for this same period.</p>
+<details><summary>Where partial selling helped</summary>
+<p>In 22 of 24 matched US comparisons, staged sales increased growth relative to an immediate cut. Monthly 139 with staged sales earned 15.08% per year on historical J with a 23.84% maximum loss. That cleared the three goals versus staying fully invested. Its US return fell to 14.05% from the original 14.31%. This variant surfaced after comparing the results, so it remains a research lead.</p></details>
+<details><summary>Selection and uncertainty</summary>
+<p>We tested 72 combinations including the two monthly originals. We nominated one change per trial and frequency in 1980–1999 and selected one per trial in 2000–2010. The test required matching or beating fully invested growth, improving excess Sharpe and reducing drawdown by at least 20%. A change also had to beat its monthly original on growth with no worse drawdown.</p>
+<p>For the two selected daily rules, the US annual growth gaps versus monthly were −3.70 and −1.79 percentage points. Their adjusted 97.5% intervals were −6.50 to −1.14 and −3.22 to −0.48 points, based on 10,000 paired 12-month block resamples. The range of plausible drawdown improvements included zero in both cases.</p></details>
+<details><summary>What the machine learning models added</summary>
+<p>Two logistic regressions were refitted annually using 15 years of weekly US observations with fully known outcomes. They forecast an 8% loss first reached in trading days 1–10 or 11–63. The fast model increased average squared probability error by 4.52% versus using past frequencies alone. The slow model reduced it by 0.18%. Both were worse in 2020.</p><p>Six additional tests permitted faster re-entry only when both risks were at or below historical frequencies. Choose direct selling on a US series to see the ML filter. Monthly decisions were unchanged in the final US period.</p></details>
+<details><summary>Sources, execution and limitations</summary>
+<p>US signals use the value-weighted Fama/French market return. Historical J is Phase 4 trial 76 including stock trading costs. SPY and J use US market signals. EFA and EEM use their own adjusted closes. These histories share market risks and calendar dates. Treasury bills earn the historical daily risk-free rate on idle cash.</p>
+<p>Monthly decisions use the penultimate close. Weekly decisions use Thursday closes when open. Daily decisions use every close. Execution is at the next session’s close. Gains, losses and fees apply from the following session. The research market series is retrospective and may be published with a delay. Taxes and liquidation costs are excluded.</p></details>
+</section>
+<footer>Strata &nbsp; / &nbsp; Phase 7 &nbsp; · &nbsp; Through December 2025 &nbsp; · &nbsp; Historical research only &nbsp; · &nbsp; No live trading</footer>
+</main><script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id), val=id=>el(id).value;
+const usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const pct=(x,n=2)=>(100*x).toFixed(n)+'%',sign=x=>(x>0?'+':'')+x.toFixed(2);
+const colors=['#64717d','#06765e','#ad560d','#4156b2','#933c73'];
+const keys=['monthly','weekly','daily'];
+let mode='wealth',series,ids,labels,book,points,axis;
+function table(where,headers,rows){
+ const cells=(list,tag)=>'<tr>'+list.map(a=>'<'+tag+'>'+a+'</'+tag+'>').join('')+'</tr>';
+ el(where).innerHTML='<table><thead>'+cells(headers,'th')+'</thead><tbody>'+rows.map(r=>cells(r,'td')).join('')+'</tbody></table>';
+}
+const legend=i=>'<span class="sw" style="background:'+colors[i]+'"></span>'+labels[i];
+function mainTable(where,s){
+ table(where,['Strategy','Growth / yr','Drawdown','Final value','Sharpe','Equity','Turnover / yr','Missed rallies'],ids.map((id,i)=>{
+ const a=s[id];return [legend(i),pct(a.cagr),pct(-a.drawdown),usd(a.terminal),a.sharpe.toFixed(2),pct(a.exposure,1),a.tradedPerYear.toFixed(2)+'×',a.missed+' of '+a.rallies]}))
+}
+function eventTable(){
+ const c=val('crisis'),s=data.events[c];
+ el('eventIntro').textContent='US market low on '+s.full.trough+' · Trial '+val('trial')+' · '+el('sale').selectedOptions[0].text+' · '+el('reset').selectedOptions[0].text;
+ table('event',['Strategy','Period return','Drawdown','21-day return','Avg. equity','Days to full'],ids.map((id,i)=>{
+ const a=s[id];return [legend(i),pct(a.net),pct(-a.drawdown),pct(a.rebound),pct(a.exposure,1),a.daysToFull]}))
+}
+function update(){
+ book=data[val('book')];const p=val('trial'),sale=val('sale'),intl=['EFA','EEM'].includes(val('book'));
+ const model=el('reset').querySelector('[value=model]');model.disabled=intl||sale!='direct';
+ if(model.disabled&&val('reset')=='model')el('reset').value='original';
+ const r=val('reset'),base=p+'-monthly-direct-original';
+ ids=['full',...keys.map(f=>[p,f,sale,r].join('-'))];labels=['Full equity','Monthly','Weekly','Daily'];
+ if(!ids.includes(base)){ids.push(base);labels.push('Original')}
+ const cut={direct:'cut equity to '+(p==='139'?'20%':'60%'),partial:'reduce the equity target by two thirds of the usual cut, to '+(p==='139'?'46.7%':'73.3%'),staged:'make half the cut first, then the rest on a persistent signal after five sessions. A 5% five-day loss prompts the full cut immediately'};
+ const extra={original:'',short:' Also accept a 21-day gain with 10-day volatility below 63-day.',fast:' Also accept a 2% five-day gain with the close above its 10-day mean.',split:' Restore half on a fast rebound and the rest on the short or original signal.',model:' Also accept a fast rebound if both loss forecasts are at or below their historical rates.'};
+ el('explain').textContent='After a loss of at least 6% in 21 sessions, '+cut[sale]+'. Once the trigger clears, return fully when the 63-day return is positive and 21-day volatility falls below 126-day volatility.'+extra[r]+(intl?' ETF signals use local price history. ML is US only.':'');
+ el('window').textContent=el('book').selectedOptions[0].text+(val('book')==='history'?'':' · 2011–2025');
+ const s=book.stats;mainTable('table',s);
+ el('last').hidden=!book.five.full;if(book.five.full)mainTable('five',book.five);
+ table('cost',['Strategy','Standard','0.50% fee','Extra day','Changes only','Standard fees'],ids.map((id,i)=>{
+ const a=s[id];return [legend(i),pct(a.cagr),pct(a.cost_cagr),pct(a.delay_cagr),pct(a.change_cagr),usd(a.fees)]}));
+ const a=s[ids[3]],b=s[ids[1]];
+ el('interpret').textContent='Daily versus monthly in this comparison · '+sign(100*(a.cagr-b.cagr))+' percentage points of annual growth and '+Math.abs(100*(a.drawdown-b.drawdown)).toFixed(2)+' points '+(a.drawdown>b.drawdown?'more':'less')+' maximum loss. Daily decisions reduced the target '+a.reductions+' times, compared with '+b.reductions+' monthly.';
+ eventTable();el('month').max=book.months.length-1;el('month').value=el('month').max;plot()
+}
+function plot(){
+ const wealth=mode==='wealth',n=book.months.length;
+ series=ids.map(id=>[wealth?10000:0,...book[mode][id]]);
+ el('headline').textContent=wealth?'Growth of $10,000':'Loss from the prior peak';
+ el('caption').textContent=wealth?'Month-end balances after fees. Move the slider to inspect a date.':'Deepest daily drawdown reached each month, relative to all earlier peaks. Move the slider to inspect a date.';
+ for(const k of ['wealth','loss'])el(k).setAttribute('aria-pressed',mode===k);
+ const svg=el('chart'),w=Math.max(244,svg.clientWidth),h=w>600?302:240;
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.style.height=h+'px';
+ const max=Math.max(...series.flat().map(Math.abs)),raw=max/4,unit=10**Math.floor(Math.log10(raw));
+ const step=[1,1.5,2,2.5,3,4,5,6,8,10].find(s=>s>=raw/unit)*unit,lim=step*4;
+ const left=w>450?66:51,right=w-17,top=15,bottom=h-30;
+ axis={left,right,n};const X=i=>left+(right-left)*i/n,Y=v=>top+(bottom-top)*(wealth?1-v/lim:-v/lim);
+ const text=(x,y,t,a='middle')=>'<text text-anchor="'+a+'" x="'+x+'" y="'+y+'">'+t+'</text>';
+ let lines='';
+ for(let i=0;i<=4;i++){
+ const z=i*step*(wealth?1:-1),y=Y(z);
+ lines+='<path d="M '+left+' '+y+' H '+right+'" stroke="#dfe6e5"/>'+text(left-8,y+4,wealth?(i?'$'+(z>=1e6?(z/1e6)+'m':(z/1000)+'k'):'$0'):(z/100)+'%','end')}
+ const years=n/12,space=Math.max(2,Math.floor((right-left)/74));
+ const stepYear=[1,2,3,5,7,10,15,25].find(z=>z*space>=years-1);
+ for(let j=0;j<years;j+=stepYear)lines+=text(X(12*j),h-4,book.months[12*j].slice(0,4));
+ points=series.map(v=>v.map((s,i)=>[X(i),Y(s)]));
+ lines+=points.map((q,i)=>'<polyline stroke="'+colors[i]+'" stroke-width="'+(i==1?2.6:2)+'" '+(i==0||i==4?'stroke-dasharray="5 4"':'')+' fill="none" stroke-linejoin="round" points="'+q.map(c=>c.map(k=>k.toFixed(2)).join(',')).join(' ')+'"/>').join('');
+ svg.innerHTML=lines+'<g id="cursor"></g>';readout()
+}
+function readout(){
+ const j=Number(val('month'))+1,x=points[0][j][0];
+ el('date').textContent=book.months[j-1];
+ el('key').innerHTML=labels.map((l,i)=>'<span>'+legend(i)+' &nbsp;'+(mode=='wealth'?usd(series[i][j]):pct(series[i][j]/10000))+'</span>').join('');
+ el('cursor').innerHTML='<path stroke="#91a5ac" d="M '+x+' 10 V '+(el('chart').clientHeight-30)+'"/>'+points.map((q,i)=>'<circle cx="'+x+'" cy="'+q[j][1]+'" r="3.5" fill="'+colors[i]+'" stroke="white"/>').join('');
+}
+function inspect(e){
+ const x=e.clientX-el('chart').getBoundingClientRect().left;
+ el('month').value=Math.round((x-axis.left)/(axis.right-axis.left)*axis.n)-1;readout()
+}
+el('chart').onpointermove=inspect;el('chart').onpointerdown=inspect;
+for(const k of ['wealth','loss'])el(k).onclick=()=>{mode=k;plot()};
+for(const k of ['trial','book','sale','reset'])el(k).onchange=update;
+el('crisis').onchange=eventTable;el('month').oninput=readout;
+window.addEventListener('resize',plot);update()
+</script></body></html>

@@ -1,0 +1,28 @@
+{
+  "sources": {
+    "lab/data/quotes.parquet": "68747d29398d353ddcd42d56d3d2b6f51fc080cf90139654c7149ebdfa7ff4c9",
+    "phase4/runs/manifest.json": "a8a2dd31085ec5ca50f303b16ebd79d679c4c400b886b331317afa002a272808",
+    "phase4/runs/trial-076.json": "b37fb2cd6674ca591352b67cce5703f54469eeda76ece28cc72e729f9253a6e2",
+    "phase7/data/reference.csv": "689b23a3b785a68282ed11f4c2f3d9398a203eea79c3b3dd6241f6442905dc89",
+    "phase7/data/daily.csv": "e005fc2686d2141e4ac9d24d0c17f959f0560cbe42c2c93dae61864348f8101d",
+    "phase4/quality/daily.csv": "474e2041745ccd94a31a9aad61cebc68a1bd3bbaa36c67290d56aa2a799ef056",
+    "phase4/quality/overlay.py": "051b4a09ca24c34b633f7fdb82e7ef7138f8bf681ff59adf515124ba8c81f041",
+    "lab/data/price_edits.parquet": "b0732c578f64d6e816d810958488878292c97ddbeda0c623c85eb265a9cf531c",
+    "phase2/quality/daily.csv": "0159518305ee0e5495a3a1d94beae88423ea8483c7eadcf6e3e4bf285f3f8079",
+    "lab/data/exit_terms.csv": "eb2ed1a2f74e9a056fecd34b873c7cf45a5076f4c702aecc430e2853ced69b52",
+    "lab/price_review.py": "6ea87774097dc9d34437b9eff099bf8013b653e50c28645bf6312bdfb36b14b6",
+    "phase2/quality/overlay.py": "883a8dee2859c773948940c31d781ed6204c03902c036b1d9008e049d70d8b93",
+    "lab/data/identity_ranges.csv": "31ce8e4e1336150acad71529b8ef910f83cc5a2ef49379a623920eb835ec7e85"
+  },
+  "missingRawReconciled": {
+    "CVC": 8,
+    "MKTX": 190,
+    "SE": 2,
+    "SWN": 3
+  },
+  "package": {
+    "prices.npz": "368ea32ee88ccd928e1815076120ebb55dfc00137093d0ea1bc864692b044637",
+    "roster.json": "9400d411bd9608335dad21b6d429f4169f4fa785dc6ca4c4b9c0a422e454fa84",
+    "DESIGN.md": "4706c5f0966714b4d24f78a2a9c6b0b15f6ad4ab28edcec6170b700b39c29d87"
+  }
+}

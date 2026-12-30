@@ -1,0 +1,76 @@
+{
+  "frequency": {
+    "1926": {
+      "market": {
+        "compoundedCagr": 0.10226639494295586,
+        "largestMonth": "1931-09",
+        "maximumAbsoluteBp": 40.03749529954859,
+        "meanAbsoluteBp": 4.656205895275095,
+        "reportedCagr": 0.10319132917828178
+      },
+      "months": 1194,
+      "rf": {
+        "compoundedCagr": 0.03188487304197496,
+        "largestMonth": "1931-03",
+        "maximumAbsoluteBp": 13.0,
+        "meanAbsoluteBp": 4.386801907450081,
+        "reportedCagr": 0.032851551792552725
+      },
+      "sessions": 26151
+    },
+    "1980": {
+      "market": {
+        "compoundedCagr": 0.12151189152729858,
+        "largestMonth": "1989-05",
+        "maximumAbsoluteBp": 18.066737771588876,
+        "meanAbsoluteBp": 4.2942937445679235,
+        "reportedCagr": 0.12168637241067826
+      },
+      "months": 552,
+      "rf": {
+        "compoundedCagr": 0.040045191946738834,
+        "largestMonth": "2004-08",
+        "maximumAbsoluteBp": 11.023115407312499,
+        "meanAbsoluteBp": 3.9728408469973906,
+        "reportedCagr": 0.04024321023315647
+      },
+      "sessions": 11595
+    }
+  },
+  "inputs": {
+    "daily": "e005fc2686d2141e4ac9d24d0c17f959f0560cbe42c2c93dae61864348f8101d",
+    "monthly": "b2c2498c242cbbbfd4760b83a3e9d274f352b2755e39167dbd801c03ef6fe213",
+    "spy": "68747d29398d353ddcd42d56d3d2b6f51fc080cf90139654c7149ebdfa7ff4c9"
+  },
+  "reconciliation": "f041ca642e71f0998ce13237e82a9287708234a35c92201eba4ce80d4df500bc",
+  "scripts": {
+    "check.py": "3a2442a8b2822681921fb18094af4b84b2592b37151ccd087b3a58e3adc78f26",
+    "source.py": "45bea827ed6c6938752bece5a0be349e8b3ae15604f8d3f8448cb49183f58a7b"
+  },
+  "source": {
+    "daily": {
+      "file": "F-F_Research_Data_Factors_daily",
+      "received": "2026-12-29T06:31:09Z",
+      "sha256": "22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip"
+    },
+    "monthly": {
+      "file": "F-F_Research_Data_Factors",
+      "received": "2026-12-29T06:31:10Z",
+      "sha256": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip"
+    }
+  },
+  "spy": {
+    "correlation": 0.9916958188471947,
+    "end": "2025-12-31",
+    "extraDates": 0,
+    "largestAbsoluteBp": 315.9780625760869,
+    "largestDate": "2008-10-13",
+    "meanAbsoluteBp": 10.033906238191335,
+    "missingDates": 0,
+    "pairedReturns": 4528,
+    "start": "2008-01-03"
+  },
+  "vintage": "202610"
+}
