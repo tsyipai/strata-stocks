@@ -1,65 +1,41 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Strata Stocks · Research library</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4f6f2;color:#173341;font:16px/1.55 system-ui,sans-serif}
-header{background:#123441;border-top:5px solid #62ccad;color:white;padding:28px 0 50px}
-.wrap{width:min(1040px,91%);margin:auto}
-nav,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
-nav{border-bottom:1px solid #ffffff40;padding-bottom:16px}
-nav strong{font:700 24px Georgia,serif;letter-spacing:1px}
-small,.label{font-weight:700;letter-spacing:1.65px;font-size:11px;text-transform:uppercase}
-small{color:#a9dcca}
-h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.02em}
-h1{font-size:clamp(38px,5vw,58px);margin:28px 0 10px}
-h2{font-size:clamp(27px,4vw,38px);margin:8px 0 12px}
-p{margin:0;max-width:700px}
-header p{color:#d8e7e8}
-section{padding:clamp(16px,4vw,34px);border:1px solid #dbe4df;border-radius:14px;background:white;margin:20px 0}
-section:first-child{margin-top:-25px}
-.label{color:#006f58}a{color:#09674f;text-underline-offset:4px}
-.primary{display:inline-block;margin-top:20px;background:#076d58;border-radius:7px;font-weight:650;padding:11px 18px;text-decoration:none;color:white}
-.primary:hover{background:#114536}
-.row{line-height:1.3;padding:16px 0;border-bottom:1px solid #e1e9e5;text-decoration:none}
-.row:last-child{border:0;padding-bottom:0}
-.row span{color:#526d77;font-size:13px;display:inline-block;min-width:85px}
-.row:hover b{text-decoration:underline}
-.row i{font-style:normal;color:#078068}
-footer{color:#48626a;font-size:14px;padding-bottom:30px}
-@media(max-width:580px){.row span{display:block;margin-bottom:6px}nav strong{font-size:18px}small{font-size:9px}body{font-size:15px}}
-</style>
-</head>
-<body>
-<header><div class="wrap">
-<nav><strong>STRATA STOCKS</strong><small>Research library</small></nav>
-<h1>Equity strategy research</h1>
-<p>Explore the stock selection, timing and risk management studies. Each report opens locally with its own historical results.</p>
-</div></header>
-<main class="wrap">
-<section>
-<div class="label">Phase 8 · 200 experiments</div>
-<h2>When to buy back in</h2>
-<p>Compare recovery signals, gradual allocations, individual stock exits and machine learning models. See how six selected strategies performed across five country ETFs.</p>
-<a class="primary" href="phase8/Results.html">Explore Phase 8 &nbsp; →</a>
-</section>
-<section>
-<div class="label">Earlier experiments</div>
-<a class="row" href="phase7/Results.html"><b><span>Phase 7</span>Selling frequency and staged exits</b><i>→</i></a>
-<a class="row" href="phase6/Results.html"><b><span>Phase 6</span>Market regimes and probability calibration</b><i>→</i></a>
-<a class="row" href="Phase5.html"><b><span>Phase 5</span>Additional signals and portfolio tests</b><i>→</i></a>
-<a class="row" href="Phase4.html"><b><span>Phase 4</span>Selling and buying back</b><i>→</i></a>
-<a class="row" href="Phase3.html"><b><span>Phase 3</span>Momentum and drawdown protection</b><i>→</i></a>
-<a class="row" href="Phase2.html"><b><span>Phase 2</span>Selling rules and data quality</b><i>→</i></a>
-</section>
-<section>
-<div class="label">Related studies</div>
-<a class="row" href="Trading-frequency.html"><b>Trading frequency</b><i>→</i></a>
-<a class="row" href="alternatives/Results.html"><b>Four alternative data sources</b><i>→</i></a>
-<a class="row" href="regime/Results.html"><b>Forecasting losses in stressed markets</b><i>→</i></a>
-</section>
-<footer>Historical simulations only. The reports run independently of any live data feed, trading account or automation.</footer>
-</main></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strata Stocks · Research desk</title><meta name="description" content="Compare stock-selection simulations with the S&P 500, explore research trials and follow the 2027 paper portfolios.">
+<link rel="icon" href="web/mark.svg"><link rel="stylesheet" href="dashboard/site.css">
+<script defer src="dashboard/data.js"></script><script defer src="dashboard/site.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="#performance"><svg aria-hidden="true" viewBox="0 0 40 40"><path fill="#9be5cd" d="M1 33 9 18h8L9 33z"/><path fill="#43c4a8" d="M12 33 24 10h8L20 33z"/><path fill="#13977e" d="M23 33 38 4v29z"/></svg>Strata <span>Stocks</span></a>
+<nav aria-label="Main"><a href="#performance">Performance</a><a href="#portfolios">Paper portfolios</a><a href="#research">Research</a></nav>
+<a class="code" href="https://github.com/tsyipai/strata-stocks"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 5-5 5 5 5M14 5l5 5-5 5M12 2 8 18"/></svg>GitHub</a></div></header>
+<main class="wrap"><noscript>This dashboard needs JavaScript to draw charts and show portfolio status.</noscript>
+<section id="performance"><div class="flex"><div class="eyebrow">Historical simulation</div><a class="text" href="phase9/Results.html">Phase 9 results</a></div>
+<h1>Strategy performance</h1>
+<p class="intro">Compare two stock strategies with SPY, an ETF that tracks the S&amp;P 500.</p>
+<article class="card mainchart"><div class="flex"><div class="segment" id="mode"><button data-mode="growth">Growth of $10,000</button><button data-mode="loss">Drawdown</button></div>
+<div id="periods" class="periods"><button>1Y</button><button>3Y</button><button>5Y</button><button>10Y</button><button>15Y</button></div></div>
+<div class="grid"><div class="graph" id="graph"><svg tabindex="0" role="img" aria-label="Month-end performance. Use left and right keys to inspect each month." id="plot"></svg></div>
+<aside><div id="asof" aria-live="polite"></div><div id="legend"></div></aside></div>
+<div class="note" id="range"></div></article>
+<div class="flex section"><h2>Strategy breakdown</h2><a class="text" href="phase8/Results.html">Phase 8 methods</a></div>
+<div class="card scroll"><table><thead><tr><th>Strategy</th><th>End value</th><th>Total return</th><th>Annual growth</th><th>Max drawdown</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<p class="note">Aligned J buys an annual stock basket in January. Staged 139 adjusts its exposure to that basket as market conditions change. Both include simulated costs. SPY uses total returns. Drawdown shows the loss from a prior high.</p>
+<div id="latest" class="card strip"><small>New research · Phase 9</small><h2>Can company filings improve stock selection?</h2>
+<p>One of six finalists beat SPY over 2021–25. None passed every test. Explore the 250 experiments, including 20 checks on separate groups of companies.</p>
+<a class="text" href="phase9/Results.html">Explore Phase 9</a></div></section>
+<section id="portfolios"><div class="eyebrow">2027 paper experiment</div><h1>Paper portfolios</h1>
+<p class="intro">Ten fixed strategies, each starting with $10,000 in simulated funds. No real trades.</p>
+<article class="card scroll"><div class="flex strip"><h2>Portfolio tracker</h2><span id="date"></span></div>
+<table><thead><tr><th>Portfolio</th><th>Last mark</th><th>Since funding</th></tr></thead><tbody id="accounts"></tbody></table></article><p class="note"><span id="freshness"></span> Figures appear after verified funding and valuation. A dash means unavailable. “Selected” means the strategy has chosen its positions and awaits its first mark. SPY and QQQ are the benchmark portfolios. Publication dates can lag market closes.</p></section>
+<section id="research"><div class="eyebrow">Methods &amp; evidence</div><h1>Research library</h1>
+<p class="intro">Open a study to inspect its assumptions, comparisons and results.</p><div class="library">
+<a href="phase9/Results.html"><small>Phase 9 · 250 tests</small>Financial statements and stock selection</a>
+<a href="phase8/Results.html"><small>Phase 8 · 200 tests</small>Recovery and position sizing</a>
+<a href="phase7/Results.html"><small>Phase 7 · 78 configurations</small>Selling frequency and staged exits</a>
+<a href="phase6/Results.html"><small>Phase 6 · 300 tests</small>Market regimes and probability calibration</a>
+<a href="Phase5.html"><small>Phase 5 · 250 tests</small>Additional signals and portfolios</a>
+<a href="Phase4.html"><small>Phase 4 · 200 tests</small>Selling and buying back</a>
+<a href="Phase3.html"><small>Phase 3 · 150 tests</small>Momentum and drawdown protection</a>
+<a href="Phase2.html"><small>Phase 2 · 100 tests</small>Selling rules and data quality</a>
+<a href="Trading-frequency.html"><small>Related study</small>Trading frequency</a>
+<a href="alternatives/Results.html"><small>Related study</small>Four alternative data sources</a>
+<a href="regime/Results.html"><small>Related study</small>Forecasting losses in stressed markets</a>
+</div></section></main><footer class="wrap">Strata Stocks · For research only. Backtests use previously studied data. Past performance cannot predict future returns.</footer></body></html>

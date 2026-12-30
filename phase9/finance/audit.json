@@ -1,0 +1,118 @@
+{
+  "age_days": {
+    "filing": {
+      "0.0": 2.0,
+      "0.5": 54.0,
+      "0.9": 90.0,
+      "1.0": 183.0
+    },
+    "public_float": {
+      "0.0": 21.0,
+      "0.5": 420.0,
+      "0.9": 571.0,
+      "1.0": 610.0
+    },
+    "reported_after_end": {
+      "0.0": 10.0,
+      "0.5": 35.0,
+      "0.9": 53.0,
+      "1.0": 160.0
+    },
+    "statement": {
+      "0.0": 24.0,
+      "0.5": 89.0,
+      "0.9": 122.0,
+      "1.0": 210.0
+    }
+  },
+  "all_ratios": 51447,
+  "clock": {
+    "accessions": 40980,
+    "accessions_changing_old_cells": 19533,
+    "amendment_suffix_differs": 39,
+    "amendments_either_source": 530,
+    "changed_old_cells": 62240,
+    "confirmed": 40775,
+    "delayed": 53,
+    "superseded": 4,
+    "unconfirmed": 201
+  },
+  "december": {
+    "all_ratios": 4347,
+    "present": {
+      "f_accruals": 7252,
+      "f_asset_growth": 7342,
+      "f_cash_assets": 7147,
+      "f_cashflow_assets": 7261,
+      "f_earnings_accel": 7469,
+      "f_earnings_yoy": 7836,
+      "f_filing_age": 7873,
+      "f_leverage": 7836,
+      "f_operating_margin": 4986,
+      "f_roa": 7291,
+      "f_sales_accel": 6629,
+      "f_sales_yoy": 6996,
+      "filing_date": 7873,
+      "v_book_float": 7467,
+      "v_cashflow_float": 7055,
+      "v_earnings_float": 7087,
+      "v_float_age": 7504,
+      "v_sales_float": 6265
+    },
+    "rows": 8045
+  },
+  "first": "2009-12-30",
+  "issuers": 809,
+  "last": "2024-12-30",
+  "latest_suffix_conflict": 51,
+  "members": 91021,
+  "missing": {
+    "f_accruals": 5652,
+    "f_asset_growth": 6320,
+    "f_cash_assets": 9685,
+    "f_cashflow_assets": 5546,
+    "f_earnings_accel": 5075,
+    "f_earnings_yoy": 2603,
+    "f_filing_age": 1508,
+    "f_leverage": 1898,
+    "f_operating_margin": 31953,
+    "f_roa": 4843,
+    "f_sales_accel": 14887,
+    "f_sales_yoy": 12290,
+    "filing_date": 1508,
+    "v_book_float": 5594,
+    "v_cashflow_float": 7971,
+    "v_earnings_float": 7216,
+    "v_float_age": 5170,
+    "v_sales_float": 16684
+  },
+  "months": 181,
+  "no_ratios": 1542,
+  "no_sector": 205,
+  "policies": {
+    "confirmed": {
+      "changed": 696,
+      "december": 61,
+      "gained": 0,
+      "lost": 47,
+      "numeric": 690,
+      "ratios": 520,
+      "replaced": 696
+    },
+    "corrected": {
+      "changed": 109,
+      "december": 7,
+      "gained": 0,
+      "lost": 1,
+      "numeric": 106,
+      "ratios": 18,
+      "replaced": 109
+    },
+    "legacy_too_early": {
+      "ABT": 1,
+      "CRM": 6,
+      "PCLN": 3
+    }
+  },
+  "tickers": 846
+}

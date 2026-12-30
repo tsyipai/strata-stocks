@@ -1,0 +1,33 @@
+{
+  "archive": {
+    "lab/data/members.csv": "6036f617427490a9785925d268cb9337ca09ea7803f56d5ad4cbd93446688062",
+    "lab/data/fund_ids.csv": "d71310b52a7ea9524c9d052afd9da713a42867e5c389cd5916e4591c1281b0c2",
+    "lab/data/identity.csv.gz": "0d092078fe1e71e69c919768014c3c554c638f4e9dd3c673c24fe74e50efc562",
+    "lab/data/identity_ranges.csv": "31ce8e4e1336150acad71529b8ef910f83cc5a2ef49379a623920eb835ec7e85",
+    "lab/data/identity_events.csv.gz": "b84df7150ec20ce49d3fbdad4fd3b46364b056530e5f406641f210619ff1e034",
+    "lab/data/roster-license.txt": "a0a71da320f7c856f189569ddb5c46a576cf02caae28ead6c40a27c0de006992",
+    "lab/data/identity_archives.csv": "beaa7871c7ffd9be24c7a5ae7338c5c98abaa3707b5e3ccf620d586d2fbde798",
+    "lab/data/fundamentals.csv.gz": "62381aa404253e2e3f9b0adb73f877d9e7745588c57527edf1db7c8f07ff9e48",
+    "lab/data/fund_accessions.jsonl.gz": "c377e1d606a4cf004280d2418c097c3290d04324b59f3fb5d928bf5f00b1abc6",
+    "evidence/fundamentals_confirmed.csv.gz": "cb70eb3ecfd8a916e7da19aa99b17767fcc780ebd1e22dc69bda361c35c75781",
+    "evidence/fundamentals_corrected.csv.gz": "0b793eed2a1c66d973e4e02e4bada3cb9acbc87ee99ce64a2b6461a6e58e874d",
+    "evidence/accession_review.csv": "f71d93200e46cbb985e8b38d220aaa5171d49467eb644067dfa351a8cbd321e6",
+    "evidence/financial_review.csv": "1cf3a2701ed235ed08c606f76789e0b9c926554e6dc2dda37186eb09dae735d4",
+    "lab/identity.py": "d776d33126242ad212cc1f835bc24c47ac29b7aa921ed7d1178747ef2f118c73",
+    "lab/fundamentals.py": "8c4ad2391f68b8b7a98452253c65666f0100e9c0fbda43d3cd03310174fc96b4",
+    "evidence/repairs.py": "ad409a223186d0c89095f19d7c349d1c62402f40d5c0fb1b60f9b71570adab25",
+    "evidence/refit.py": "25cb96f45f97f919a99128fabea58cbddefa834731eee92f710c5a0a41b938a2",
+    "phase2/inputs.py": "2dec674e1038275e3ec0dcb2dca90b09567b7ae17830f20db8e31f7a3bdd2868",
+    "confirmed_panel_csv_8g": "bf36e7820e84cdd954f1518835ee7420ff2bdd22a603730c6570dddebce8b5e5"
+  },
+  "local": {
+    "accessions.jsonl.xz": "6b85fa24560ee5b1a7b4a4b6b21e1d2e5b22ab072b8967c470720e3e54aee019",
+    "clock.parquet": "e8a7fc05519e94a2d0a0514e8110173576df6badf5cf98f3b3989ba8971e09ab",
+    "mapping.csv": "5a6a9ca3d6cb1d4de87d35cd57a1e3d7864be749fea21e293319e31c31c35b86",
+    "members.parquet": "d3564c974c843c38a7ec2f2dec2fab3418aff05cc55c1ed6e3ec76803dcbdf58",
+    "ranges.csv": "31ce8e4e1336150acad71529b8ef910f83cc5a2ef49379a623920eb835ec7e85",
+    "replacements.parquet": "b06a5961b12864c88a89ee4395f82e62884d2868c4e70f8b851f42b345fbf3f5",
+    "roster-license.txt": "a0a71da320f7c856f189569ddb5c46a576cf02caae28ead6c40a27c0de006992",
+    "submissions.csv": "54f8b9f800cf2f2cf653c743f527241086dd74f604c5c65f1cfde46d4197cdba"
+  }
+}

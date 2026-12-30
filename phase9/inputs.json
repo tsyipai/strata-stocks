@@ -1,0 +1,8 @@
+{
+  "finance/panel.parquet": "2f9837a23c07461fe488decc14349f6941eb1c4a3c21ff9e09745ff5af7ba36d",
+  "data/controls.csv": "b79ff99d28323ce253025c316b7432ecd848e3e553c3042165bb2805b63d207d",
+  "prices/features.parquet": "6a3917a0c10500064b9f0fcc21b851dbef4582729f8aa290ea8b1c91f4489611",
+  "prices/events.parquet": "a51cbdec26671d3be3a2bfb80568c94d50987f2e5f81ac673d2ffb8b841c73c7",
+  "prices/outcomes.parquet": "1aee650920ca4626894e34d74fd91ef51bee1364f687009c74d0977c3d331337",
+  "prices/marks.npz": "3c8bd10b5e26a8114a3e54db55dd6e58b60ec398e98045f5d3fff58d44d9d659"
+}

@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Strata Stocks · Phase 9 financial research</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f7;color:#132f3d;font:1rem/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;--muted:#48616a;--green:#036d59;--rule:#dce4e4}
+main,.inner{width:min(96%,1120px);margin:auto;padding:24px 10px}header{background:#102e3c;color:white}header p{max-width:790px;margin-top:0;color:#d7e4e6}.tag{color:#87e1c5;text-transform:uppercase;font-size:.85rem;letter-spacing:.1em;font-weight:640}
+h1,h2,h3{line-height:1.16;letter-spacing:-.035em}h1{font-size:clamp(1.95rem,4vw,2.85rem);margin:16px 0}h2{font-size:1.5rem;margin:28px 0 14px}h3{font-size:1.25rem;margin:0 0 14px}a{color:var(--green)}
+.card{background:white;border:1px solid var(--rule);border-radius:14px;overflow:auto}table{width:100%;font-size:.925rem;white-space:nowrap;border-collapse:collapse}th,td{text-align:right;padding:13px 16px;border-bottom:1px solid var(--rule)}th{background:#e9f0f0;font-weight:540}th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}
+.insight{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:16px;padding:22px}p{margin:.6em 0}small,.note{font-size:.9rem;color:var(--muted)}
+.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 12px}input,select,button{color:inherit;font:inherit;padding:9px 12px;background:white;border:1px solid #bfcece;border-radius:8px;max-width:100%}
+select{appearance:none;padding-right:36px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M1 2l6 6 6-6' fill='none' stroke='%23132f3d' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center}
+button{cursor:pointer;color:var(--green);font-weight:650;padding:5px 10px;margin-right:8px}button:hover,.chosen button{color:white;background:var(--green)}.chosen{background:#e9f7f2}#list tr:hover{background:#f1f6f5;cursor:pointer}#count{margin-left:auto}.limit{max-height:480px}.limit th{position:sticky;top:0}td:first-child{white-space:normal;min-width:230px}.limit td:first-child{min-width:310px}
+#details{font-size:.94rem}#details p{color:var(--muted)}.compare td{padding:8px}.compare td:first-child{min-width:50px}
+@media(max-width:800px){.insight{grid-template-columns:1fr;padding:15px}.filters>*{width:100%}td,th{padding:10px}}
+</style></head><body>
+<header><div class="inner"><span class="tag">Strata Stocks &nbsp; / &nbsp; Phase 9</span>
+<h1>Financial statements and stock selection</h1>
+<p>Of 230 annual stock strategies, 45 grew faster than SPY over 2021–25. None combined 16% annual growth, drawdown of 20% or less and a Sharpe ratio of 0.90 or higher.</p>
+</div></header>
+<main><h3>How the finalists compared</h3>
+<p>Six policies were chosen using the years through 2020. Only V040 beat SPY. Its 2022 gain of 11.52% stands out against SPY’s 18.18% loss. It beat SPY in only one of four separate groups of companies.</p>
+<p class="note">Historical simulations from January 2021 through December 2025. Annual growth is compounded. Drawdown uses daily values. Higher growth in a backtest does not establish an advantage.</p>
+<div class="filters"><select aria-label="Filter trial family" id="filter"><option value="finalists">Six finalists</option><option value="all">All 250 trials</option></select>
+<input type="search" id="query" placeholder="Find a trial or factor" aria-label="Search trials">
+<select aria-label="Sort by" id="sort"><option value="id">Trial ID</option><option value="cagr">Highest growth</option><option value="max_dd">Smallest drawdown</option><option value="sharpe">Highest Sharpe</option><option value="y2022">Best 2022</option></select>
+<span id="count" role="status"></span></div>
+<div class="card limit"><table><thead><tr><th>Trial or benchmark</th><th>Annual growth</th><th>Max drawdown</th><th>Sharpe</th><th>2022</th><th>Stress growth</th></tr></thead><tbody id="bench"></tbody><tbody id="list"></tbody></table></div>
+<p class="note">Select a trial ID for annual returns, coverage and uncertainty. SPY, aligned J and staged 139 use the original Phase 8 assumptions. The stress case applies only to Phase 9.</p>
+<div class="card insight" id="details" aria-live="polite"></div>
+<h2>How the research works</h2>
+<p>Each December the models see historical index members, price histories and financial reports with confirmed filing dates, delayed by two calendar days. The study matched 7,873 of 8,045 December observations to filings. Only 4,347 had all 15 ratios. Public float was a median 420 days old across monthly observations, so the value measures are rough proxies.</p>
+<p>We kept four groups of issuers out of development and training. Across the remaining companies we shortlisted five strategies per family in 2015–17, then chose one per family in 2018–20. Each of the five non-ML finalists also ran on the four withheld groups. That adds 20 transfer tests. They share market risks and dates.</p>
+<p>Machine learning used expanding annual training windows. A prediction for 2025 used realized outcomes only through 2023. No ML trial beat SPY in 2021–25. The selected random forest used financial ratios to rank companies.</p>
+<p>Each policy selected up to 20 names a year, bought at the first January close and sold at the final December close. Fees were 0.10% per side, or 0.50% under stress. Unfilled positions stayed in cash. Stress also assumed a total loss on unresolved invested positions. Two of V040’s 100 entries were unavailable. Treating both as total losses instead of cash would reduce annual growth to 14.35%.</p>
+<p>Historical sources can contain revisions and missing prices. US market history was studied before this test. No policy had statistically supported outperformance after adjusting for the 230 comparisons. The 2027 portfolios remain separate.</p>
+<p><a href="https://github.com/tsyipai/strata-stocks/tree/main/phase9">Read the protocol and download the data tables on GitHub</a></p>
+</main><script>
+'use strict';
+const data=/*DATA*/;
+const q=id=>document.getElementById(id), pc=x=>(x*100).toFixed(2)+'%';
+const rows=data.rows;
+const cells=r=>[pc(r.cagr),pc(-r.max_dd),r.sharpe.toFixed(3),pc(r.y2022),r.stress_cagr===undefined?'—':pc(r.stress_cagr)].map(s=>'<td>'+s+'</td>').join('');
+q('bench').innerHTML=Object.entries(data.benchmark).map(([id,r])=>'<tr><td><b>'+({SPY:'SPY',J:'Aligned J','139S':'Staged 139'})[id]+'</b></td>'+cells(r)+'</tr>').join('');
+for(const [k,v] of Object.entries(data.families))q('filter').add(new Option(v,k));
+function show(id){
+  const r=rows[id],box=q('details');
+  box.style.display=r?'':'none';
+  if(!r)return;
+  for(const row of q('list').children)row.className=row.dataset.id===id?'chosen':'';
+  const method=r.origin?'Transfer of '+r.origin+' to '+r.partition+'.':r.finalist?'Selected using results through 2020.':'Exploratory trial.';
+  const bounds=r.origin?'This test uses a separate issuer group.':'Annual log growth gap vs SPY, 95% interval from '+pc(r.low)+' to '+pc(r.high)+'. Adjusted p = '+r.adjustedP.toFixed(4)+'.';
+  box.innerHTML='<div><h3>'+id+' · '+r.description+'</h3><p>'+method+' '+(r.confirm?'Confirmation from '+r.confirm.toLowerCase()+'. ':'')+r.names+' names, '+r.weight+' weighting.</p><p>'+r.empty+' unfilled entries and '+r.uncertain+' unresolved invested positions. Annual fees averaged '+r.fees.toFixed(1)+' basis points of starting capital.</p><p>'+bounds+'</p></div><div><h3>Calendar returns</h3><table class="compare"><thead><tr><th>Year</th><th>'+id+'</th><th>SPY</th></tr></thead><tbody>'+r.yearly.map((y,i)=>'<tr><td>'+(2021+i)+'</td><td>'+pc(y)+'</td><td>'+pc(data.spy[i])+'</td></tr>').join('')+'</tbody></table></div>';
+}
+function update(){
+  const family=q('filter').value,key=q('sort').value,phrase=q('query').value.toLowerCase().trim();
+  const ids=Object.keys(rows).filter(id=>{
+    const r=rows[id];
+    return (family==='all'||family===r.family||(family==='finalists'&&r.finalist)) &&
+      [id,r.description,r.confirm,r.weight,r.origin].join(' ').toLowerCase().includes(phrase);
+  });
+  if(key!=='id')ids.sort((a,b)=>(rows[a][key]-rows[b][key])*(key==='max_dd'?1:-1));
+  q('list').innerHTML=ids.map(id=>'<tr data-id="'+id+'"><td><button>'+id+'</button>'+rows[id].description+'</td>'+cells(rows[id])+'</tr>').join('');
+  q('count').textContent=ids.length+' of 250 trials';
+  show(family==='finalists'&&key==='id'&&ids.includes('V040')?'V040':ids[0]);
+}
+q('list').onclick=e=>{const row=e.target.closest('tr');if(row){show(row.dataset.id);q('details').scrollIntoView({block:'nearest'})}};
+for(const key of ['filter','sort','query'])q(key).oninput=update;
+update();
+</script></body></html>
